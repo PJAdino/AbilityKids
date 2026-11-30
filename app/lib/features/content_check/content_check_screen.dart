@@ -49,7 +49,7 @@ class _ActivityList extends StatelessWidget {
                   minTileHeight: 72,
                   leading: AkImage(a.icon ?? _firstImage(a), label: a.title, size: 48),
                   title: Text(a.title),
-                  subtitle: Text('${a.type.json} · ${a.itemCount} items · ${a.skillArea.title}'),
+                  subtitle: Text('${a.type.json} · ${_size(a)} · ${a.skillArea.title}'),
                   onTap: () => context.go('/activity/${a.id}'),
                 ),
               ),
@@ -58,6 +58,14 @@ class _ActivityList extends StatelessWidget {
       ],
     );
   }
+
+  static String _size(ActivityDef a) => switch (a) {
+        SequenceActivity(:final items) => _plural(items.first.steps.length, 'step'),
+        ChoiceBoardActivity(:final tiles) => _plural(tiles.length, 'tile'),
+        _ => _plural(a.itemCount, 'item'),
+      };
+
+  static String _plural(int n, String noun) => '$n $noun${n == 1 ? '' : 's'}';
 
   static String _firstImage(ActivityDef a) => switch (a) {
         MatchActivity(:final items) => items.first.prompt.image ?? items.first.options.first.image,

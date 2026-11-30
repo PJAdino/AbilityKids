@@ -23,9 +23,13 @@ abstract final class AkColors {
 abstract final class AkTheme {
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(seedColor: AkColors.seed, surface: AkColors.background);
-    // Scale the size geometry up a little for readability; ThemeData merges the
-    // colours on top. (The black/white text themes carry no sizes to scale.)
-    final sizes = Typography.material2021().englishLike.apply(fontSizeFactor: 1.15);
+    // Scale the size geometry up a little for readability. The geometry theme
+    // carries no colours, so set them explicitly or plain Text renders near-white.
+    final sizes = Typography.material2021().englishLike.apply(
+      fontSizeFactor: 1.15,
+      bodyColor: scheme.onSurface,
+      displayColor: scheme.onSurface,
+    );
     return ThemeData(
       colorScheme: scheme,
       scaffoldBackgroundColor: AkColors.background,
