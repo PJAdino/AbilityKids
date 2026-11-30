@@ -1,0 +1,55 @@
+# Local development stack.
+#   docker compose up --build
+#   API docs:  http://localhost:8080/api/docs   (host port: API_PORT, default 8080)
+#   Emails:    http://localhost:8025  (Mailpit catches verification codes)
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: abilitykids
+      POSTGRES_PASSWORD: abilitykids
+      POSTGRES_DB: abilitykids
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U abilitykids"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      ENVIRONMENT: dev
+      DATABASE_URL: postgresql+psycopg://abilitykids:abilitykids@db:5432/abilitykids
+      JWT_SECRET: dev-only-secret-change-me-dev-only-secret
+      EMAIL_BACKEND: smtp
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+    # Hot reload: source is mounted over the copy baked into the image.
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    volumes:
+      - ./backend/app:/srv/backend/app:ro
+      - ./content:/srv/content:ro
+    ports:
+      - "${API_PORT:-8080}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+volumes:
+  pgdata:

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "animal_find_01",
+  "version": 1,
+  "type": "match",
+  "environment": "animal_village",
+  "skill_area": "communication",
+  "title": "Find the animal",
+  "icon": "images/animals/elephant.png",
+  "instruction": { "text": "Find the animal", "audio": "audio/en/find_the_animal.m4a" },
+  "items": [
+    {
+      "id": "elephant",
+      "prompt": { "text": "Elephant", "image": "images/animals/elephant.png", "audio": "audio/en/elephant.m4a" },
+      "correct": "elephant",
+      "options": [
+        { "id": "elephant", "image": "images/animals/elephant.png", "label": "Elephant" },
+        { "id": "lion", "image": "images/animals/lion.png", "label": "Lion" },
+        { "id": "giraffe", "image": "images/animals/giraffe.png", "label": "Giraffe" },
+        { "id": "zebra", "image": "images/animals/zebra.png", "label": "Zebra" }
+      ],
+      "hint": { "text": "Look at the elephant", "audio": "audio/en/hint_look_elephant.m4a" }
+    },
+    {
+      "id": "lion",
+      "prompt": { "text": "Lion", "image": "images/animals/lion.png", "audio": "audio/en/lion.m4a" },
+      "correct": "lion",
+      "options": [
+        { "id": "lion", "image": "images/animals/lion.png", "label": "Lion" },
+        { "id": "monkey", "image": "images/animals/monkey.png", "label": "Monkey" },
+        { "id": "hippo", "image": "images/animals/hippo.png", "label": "Hippo" },
+        { "id": "elephant", "image": "images/animals/elephant.png", "label": "Elephant" }
+      ],
+      "hint": { "text": "Look at the lion", "audio": "audio/en/hint_look_lion.m4a" }
+    },
+    {
+      "id": "giraffe",
+      "prompt": { "text": "Giraffe", "image": "images/animals/giraffe.png", "audio": "audio/en/giraffe.m4a" },
+      "correct": "giraffe",
+      "options": [
+        { "id": "giraffe", "image": "images/animals/giraffe.png", "label": "Giraffe" },
+        { "id": "zebra", "image": "images/animals/zebra.png", "label": "Zebra" },
+        { "id": "monkey", "image": "images/animals/monkey.png", "label": "Monkey" },
+        { "id": "lion", "image": "images/animals/lion.png", "label": "Lion" }
+      ],
+      "hint": { "text": "Look at the giraffe", "audio": "audio/en/hint_look_giraffe.m4a" }
+    },
+    {
+      "id": "zebra",
+      "prompt": { "text": "Zebra", "image": "images/animals/zebra.png", "audio": "audio/en/zebra.m4a" },
+      "correct": "zebra",
+      "options": [
+        { "id": "zebra", "image": "images/animals/zebra.png", "label": "Zebra" },
+        { "id": "hippo", "image": "images/animals/hippo.png", "label": "Hippo" },
+        { "id": "giraffe", "image": "images/animals/giraffe.png", "label": "Giraffe" },
+        { "id": "elephant", "image": "images/animals/elephant.png", "label": "Elephant" }
+      ],
+      "hint": { "text": "Look at the zebra", "audio": "audio/en/hint_look_zebra.m4a" }
+    },
+    {
+      "id": "monkey",
+      "prompt": { "text": "Monkey", "image": "images/animals/monkey.png", "audio": "audio/en/monkey.m4a" },
+      "correct": "monkey",
+      "options": [
+        { "id": "monkey", "image": "images/animals/monkey.png", "label": "Monkey" },
+        { "id": "lion", "image": "images/animals/lion.png", "label": "Lion" },
+        { "id": "hippo", "image": "images/animals/hippo.png", "label": "Hippo" },
+        { "id": "zebra", "image": "images/animals/zebra.png", "label": "Zebra" }
+      ],
+      "hint": { "text": "Look at the monkey", "audio": "audio/en/hint_look_monkey.m4a" }
+    }
+  ],
+  "sticker_id": "sticker_elephant",
+  "suggestion_id": "suggest_animal_book"
+}

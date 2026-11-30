@@ -1,0 +1,29 @@
+[project]
+name = "abilitykids-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+# Dependencies live in requirements*.txt so the Docker image can install them
+# without installing the app package (keeps hot reload working in dev).
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM"]
+ignore = [
+  "B008",  # FastAPI Depends() in defaults is idiomatic
+  "E501",  # line length is handled by `ruff format`
+]
+
+[tool.ruff.lint.isort]
+known-third-party = ["alembic"]  # the local alembic/ folder is migrations, not the package
+known-first-party = ["app", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
