@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Each job skips its steps until that part of the repo exists (M0 has docs only),
+# so the same workflow carries through every milestone without edits.
+
+jobs:
+  content:
+    name: content
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: hashFiles('tools/validate_content.py') != ''
+        with:
+          python-version: "3.12"
+      - name: Validate activity content
+        if: hashFiles('tools/validate_content.py') != ''
+        run: |
+          pip install -r tools/requirements.txt
+          python tools/validate_content.py content
+      - name: No content yet
+        if: hashFiles('tools/validate_content.py') == ''
+        run: echo "tools/validate_content.py not present yet - skipping"
+
+  backend:
+    name: backend
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: abilitykids
+          POSTGRES_PASSWORD: abilitykids
+          POSTGRES_DB: abilitykids_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U abilitykids"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://abilitykids:abilitykids@localhost:5432/abilitykids_test
+      JWT_SECRET: ci-only-not-a-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: hashFiles('backend/pyproject.toml') != ''
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install
+        if: hashFiles('backend/pyproject.toml') != ''
+        working-directory: backend
+        run: pip install -e ".[dev]"
+      - name: Lint
+        if: hashFiles('backend/pyproject.toml') != ''
+        working-directory: backend
+        run: ruff check . && ruff format --check .
+      - name: Test
+        if: hashFiles('backend/pyproject.toml') != ''
+        working-directory: backend
+        run: pytest -q
+      - name: Docker build
+        if: hashFiles('backend/Dockerfile') != ''
+        run: docker build -f backend/Dockerfile -t abilitykids-api:ci .
+      - name: No backend yet
+        if: hashFiles('backend/pyproject.toml') == ''
+        run: echo "backend/ not present yet - skipping"
+
+  app:
+    name: app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        if: hashFiles('app/pubspec.yaml') != ''
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: subosito/flutter-action@v2
+        if: hashFiles('app/pubspec.yaml') != ''
+        with:
+          channel: stable
+          cache: true
+      - name: Analyze and test
+        if: hashFiles('app/pubspec.yaml') != ''
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+      - name: Build debug APK
+        if: hashFiles('app/pubspec.yaml') != ''
+        working-directory: app
+        run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('app/pubspec.yaml') != ''
+        with:
+          name: abilitykids-debug-apk
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 14
+      - name: No app yet
+        if: hashFiles('app/pubspec.yaml') == ''
+        run: echo "app/ not present yet - skipping"
