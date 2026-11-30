@@ -1,0 +1,12 @@
+# Keep LF in the repo and on disk so shell scripts and Dockerfiles work inside Linux containers.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.m4a binary
+*.mp3 binary
+*.ogg binary
+*.jks binary
