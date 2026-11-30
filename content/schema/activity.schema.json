@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://abilitykids.app/schema/activity.schema.json",
+  "title": "AbilityKids activity",
+  "description": "One activity file. See docs/01-technical-design.md section 6.5.",
+  "type": "object",
+  "required": ["schema_version", "id", "version", "type", "environment", "skill_area", "title"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "$ref": "#/$defs/slug" },
+    "version": { "type": "integer", "minimum": 1 },
+    "type": { "enum": ["match", "sequence", "choice_board"] },
+    "environment": { "enum": ["animal_village", "number_garden", "daily_life_town", "talk_board"] },
+    "skill_area": { "enum": ["communication", "cognitive", "numeracy", "independence"] },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "icon": { "$ref": "#/$defs/imagePath" },
+    "instruction": { "$ref": "#/$defs/media" },
+    "items": { "type": "array", "minItems": 1 },
+    "tiles": { "type": "array", "minItems": 2, "maxItems": 12, "items": { "$ref": "#/$defs/tile" } },
+    "sticker_id": { "$ref": "#/$defs/slug" },
+    "suggestion_id": { "$ref": "#/$defs/slug" }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "match" } } },
+      "then": {
+        "required": ["instruction", "items", "sticker_id", "suggestion_id"],
+        "properties": { "items": { "minItems": 3, "items": { "$ref": "#/$defs/matchItem" } } },
+        "not": { "required": ["tiles"] }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "sequence" } } },
+      "then": {
+        "required": ["instruction", "items", "sticker_id", "suggestion_id"],
+        "properties": { "items": { "items": { "$ref": "#/$defs/sequenceItem" } } },
+        "not": { "required": ["tiles"] }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "choice_board" } } },
+      "then": {
+        "required": ["tiles"],
+        "not": {
+          "anyOf": [
+            { "required": ["items"] },
+            { "required": ["sticker_id"] },
+            { "required": ["suggestion_id"] }
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_]{1,62}$" },
+    "imagePath": { "type": "string", "pattern": "^images/[a-z0-9_/]+\\.(png|webp)$" },
+    "audioPath": { "type": "string", "pattern": "^audio/en/[a-z0-9_/]+\\.(m4a|mp3|ogg)$" },
+    "media": {
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "image": { "$ref": "#/$defs/imagePath" },
+        "audio": { "$ref": "#/$defs/audioPath" }
+      },
+      "required": ["text"],
+      "additionalProperties": false
+    },
+    "option": {
+      "type": "object",
+      "required": ["id", "image", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "image": { "$ref": "#/$defs/imagePath" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "audio": { "$ref": "#/$defs/audioPath" }
+      },
+      "additionalProperties": false
+    },
+    "matchItem": {
+      "type": "object",
+      "required": ["id", "prompt", "correct", "options", "hint"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "prompt": { "$ref": "#/$defs/media" },
+        "correct": { "$ref": "#/$defs/slug" },
+        "options": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/option" }
+        },
+        "hint": { "$ref": "#/$defs/media" }
+      },
+      "additionalProperties": false
+    },
+    "sequenceItem": {
+      "type": "object",
+      "required": ["id", "steps", "core_steps"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "steps": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/option" }
+        },
+        "core_steps": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/slug" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tile": {
+      "type": "object",
+      "required": ["id", "image", "label", "phrase"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "image": { "$ref": "#/$defs/imagePath" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "phrase": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "audio": { "$ref": "#/$defs/audioPath" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "suggestions": [
+    {
+      "id": "suggest_animal_book",
+      "text": "Look through an animal picture book together and point to three animals. Say each name together."
+    },
+    {
+      "id": "suggest_routine_teeth",
+      "text": "At bedtime, talk through the steps of brushing teeth together: toothpaste, brush, spit, rinse."
+    }
+  ]
+}

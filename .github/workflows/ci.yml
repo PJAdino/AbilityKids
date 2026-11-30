@@ -58,11 +58,11 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: backend/pyproject.toml
+          cache-dependency-path: backend/requirements*.txt
       - name: Install
         if: hashFiles('backend/pyproject.toml') != ''
         working-directory: backend
-        run: pip install -e ".[dev]"
+        run: pip install -r requirements-dev.txt
       - name: Lint
         if: hashFiles('backend/pyproject.toml') != ''
         working-directory: backend
@@ -93,6 +93,9 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Bundle content into the app
+        if: hashFiles('app/pubspec.yaml') != ''
+        run: python3 tools/sync_content.py
       - name: Analyze and test
         if: hashFiles('app/pubspec.yaml') != ''
         working-directory: app

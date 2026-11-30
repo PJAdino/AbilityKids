@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "star_per_completed_attempt": 1,
+    "sticker_on_first_completion": true
+  },
+  "stickers": [
+    { "id": "sticker_elephant", "label": "Elephant", "image": "images/stickers/elephant.png" },
+    { "id": "sticker_soap", "label": "Soap bubbles", "image": "images/stickers/soap.png" }
+  ]
+}
