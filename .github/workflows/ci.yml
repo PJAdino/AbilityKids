@@ -50,7 +50,7 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       DATABASE_URL: postgresql+psycopg://abilitykids:abilitykids@localhost:5432/abilitykids_test
-      JWT_SECRET: ci-only-not-a-secret
+      JWT_SECRET: ci-only-not-a-secret-padded-to-32-chars-min
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
