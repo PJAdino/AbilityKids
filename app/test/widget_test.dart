@@ -1,3 +1,4 @@
+import 'package:abilitykids/data/sync/sync_service.dart';
 import 'package:abilitykids/features/activity/engine/preferences.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -80,6 +81,89 @@ void main() {
       expect(h.session.signedIn, isFalse);
       expect(find.text('Get started'), findsOneWidget);
       expect(await h.children.children(), hasLength(1));
+    });
+  });
+
+  group('test mode', () {
+    testWidgets('try without an account: add a child, play, then sign up and keep everything', (tester) async {
+      final h = await Harness.create(tester, signedIn: false);
+      await h.launch(tester);
+      expect(find.text('Test mode: progress stays on this phone.'), findsOneWidget);
+      await tapKey(tester, 'try-without-account');
+      expect(h.session.testMode, isTrue);
+      expect(find.text('Grown-ups'), findsOneWidget);
+      expect(find.text('Test mode: progress stays on this phone'), findsOneWidget);
+
+      await tapKey(tester, 'add-child');
+      await tester.enterText(find.byKey(const ValueKey('nickname')), 'Ami');
+      await tapKey(tester, 'age-3-4', settleMs: 200);
+      await tapKey(tester, 'save-child');
+      final id = (await h.children.children()).single.id;
+      await tapKey(tester, 'play-$id');
+      await tapKey(tester, 'place-animal_village');
+      await tapKey(tester, 'activity-animal_find_01');
+      await _playMatchToEnd(tester, h, 4);
+      expect(find.text('All done!'), findsOneWidget);
+      await settle(tester);
+      await tapKey(tester, 'finish-home-button');
+      await tapKey(tester, 'home-button');
+      expect(await h.attempts(), hasLength(1));
+
+      // The parental gate still guards the grown-ups area in test mode.
+      await tapKey(tester, 'grown-ups', settleMs: 400);
+      expect(find.text('Grown-ups'), findsNothing);
+      await passGate(tester);
+      expect(find.text('Test mode: progress stays on this phone'), findsOneWidget);
+      expect(h.server.calls, 0, reason: 'nothing backed up in test mode');
+
+      await tapKey(tester, 'test-mode-sign-up');
+      await tapKey(tester, 'consent-guardian', settleMs: 200);
+      await tapKey(tester, 'consent-agree', settleMs: 200);
+      await tapKey(tester, 'consent-continue');
+      await tester.enterText(find.byKey(const ValueKey('email')), 'new@example.com');
+      await tester.enterText(find.byKey(const ValueKey('password')), 'correct-horse');
+      await tapKey(tester, 'register-submit');
+      await tester.enterText(find.byKey(const ValueKey('code')), '123456');
+      await tapKey(tester, 'verify-submit');
+
+      expect((h.session.signedIn, h.session.testMode), (true, false));
+      expect(find.text('Grown-ups'), findsOneWidget);
+      expect(find.text('Ami'), findsOneWidget, reason: 'test-mode child kept');
+      expect(find.text('Test mode: progress stays on this phone'), findsNothing);
+      expect(await h.container.read(syncServiceProvider).syncNow(), isTrue);
+      expect(h.server.children.keys, [id]);
+      expect(h.server.attempts, hasLength(1));
+    });
+
+    testWidgets('test mode: log in to an existing account from the grown-ups area', (tester) async {
+      final h = await Harness.create(tester, signedIn: false);
+      await h.launch(tester);
+      await tapKey(tester, 'try-without-account');
+      await h.addChild('Bo');
+      await settle(tester);
+      await tapKey(tester, 'test-mode-log-in');
+      await tester.enterText(find.byKey(const ValueKey('email')), 'p@example.com');
+      await tester.enterText(find.byKey(const ValueKey('password')), 'correct-horse');
+      await tapKey(tester, 'login-submit');
+      expect(h.session.signedIn, isTrue);
+      expect(find.text('Bo'), findsOneWidget);
+    });
+
+    testWidgets('test mode survives a restart; "remove test data" starts over', (tester) async {
+      final h = await Harness.create(tester, signedIn: false);
+      await h.session.startTestMode();
+      await h.addChild('Ami');
+      await h.launch(tester);
+      expect(find.byKey(const ValueKey('place-animal_village')), findsOneWidget, reason: 'straight into play');
+      await tapKey(tester, 'grown-ups', settleMs: 400);
+      await passGate(tester);
+      await tapKey(tester, 'account');
+      expect(find.byKey(const ValueKey('logout')), findsNothing);
+      await tapKey(tester, 'start-over', settleMs: 400);
+      await tapKey(tester, 'confirm-start-over');
+      expect(h.session.canPlay, isFalse);
+      expect(await h.children.children(), isEmpty);
+      expect(find.text('Get started'), findsOneWidget);
     });
   });
 

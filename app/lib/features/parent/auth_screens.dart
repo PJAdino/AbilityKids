@@ -78,11 +78,12 @@ class _ErrorText extends StatelessWidget {
 
 // ---------------------------------------------------------------------------
 
-class WelcomeScreen extends StatelessWidget {
+class WelcomeScreen extends ConsumerWidget {
   const WelcomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final session = ref.watch(sessionProvider);
     final text = Theme.of(context).textTheme;
     return Scaffold(
       body: SceneBackground(
@@ -120,6 +121,23 @@ class WelcomeScreen extends StatelessWidget {
                       onPressed: () => context.go('/login'),
                       child: const Text('I have an account'),
                     ),
+                  ),
+                  const SizedBox(height: 4),
+                  // Testers skip sign-up; everything stays on this phone (sync_status.dart).
+                  TextButton.icon(
+                    key: const ValueKey('try-without-account'),
+                    style: TextButton.styleFrom(minimumSize: const Size(64, 56)),
+                    icon: const Icon(Icons.play_circle_outline_rounded),
+                    label: Text(session.testMode ? 'Back to test mode' : 'Try without an account'),
+                    onPressed: () async {
+                      await session.startTestMode();
+                      if (context.mounted) context.go('/parent');
+                    },
+                  ),
+                  Text(
+                    'Test mode: progress stays on this phone.',
+                    style: text.bodySmall!.copyWith(color: AkColors.inkSoft),
+                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 20),
                   const TestBuildNotice(),

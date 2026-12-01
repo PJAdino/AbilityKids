@@ -597,9 +597,59 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     await ref.read(sessionProvider).logout();
   }
 
+  /// Test mode only: remove every test profile and play record, back to the welcome screen.
+  Future<void> _startOver() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Remove test data?'),
+        content: const Text(
+            "This removes every child and all play from this phone and leaves test mode. It can't be undone."),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          FilledButton(
+            key: const ValueKey('confirm-start-over'),
+            style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Remove'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await ref.read(childrenRepositoryProvider).wipeLocal();
+    await ref.read(sessionProvider).clearLocal();
+  }
+
+  Widget _testModeBody(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return _ParentFrame(
+      title: 'Account',
+      back: '/parent',
+      body: ListView(
+        padding: const EdgeInsets.all(AkSizes.pagePadding),
+        children: [
+          const TestModeNotice(),
+          const SizedBox(height: 32),
+          Text('Start over', style: text.titleMedium),
+          const Text('Remove the test children and their play from this phone.'),
+          const SizedBox(height: 8),
+          TextButton.icon(
+            key: const ValueKey('start-over'),
+            style: TextButton.styleFrom(foregroundColor: Colors.red.shade800, alignment: Alignment.centerLeft),
+            icon: const Icon(Icons.delete_sweep_outlined),
+            label: const Text('Remove test data'),
+            onPressed: _startOver,
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider);
+    if (session.testMode) return _testModeBody(context);
     final sync = ref.watch(syncServiceProvider);
     final text = Theme.of(context).textTheme;
     return _ParentFrame(
