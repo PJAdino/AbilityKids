@@ -17,8 +17,12 @@ log = logging.getLogger("abilitykids.seed")
 
 
 def _item_count(doc: dict) -> int:
+    """Most rounds one run can have (the upper bound for an attempt's items_total)."""
     if doc["type"] == "choice_board":
         return len(doc.get("tiles", []))
+    if doc["type"] == "sequence":
+        # Each step placed is a round; the app plays one routine per run.
+        return max((len(item.get("steps", [])) for item in doc.get("items", [])), default=0)
     return len(doc.get("items", []))
 
 

@@ -5,6 +5,7 @@ import '../data/content/models.dart';
 import '../features/activity/activity_screen.dart';
 import '../features/child/child_screens.dart';
 import '../features/parent/auth_screens.dart';
+import '../features/parent/dashboard_screen.dart';
 import '../features/parent/parent_screens.dart';
 
 const _signedOutPaths = ['/welcome', '/consent', '/register', '/verify', '/login'];
@@ -50,6 +51,7 @@ GoRouter buildRouter(Session session) => GoRouter(
               builder: (_, s) => ChildEditScreen(childId: s.pathParameters['id']),
               routes: [
                 GoRoute(path: 'settings', builder: (_, s) => PreferencesScreen(childId: s.pathParameters['id']!)),
+                GoRoute(path: 'progress', builder: (_, s) => DashboardScreen(childId: s.pathParameters['id']!)),
               ],
             ),
           ],
