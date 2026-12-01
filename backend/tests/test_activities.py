@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from app.core.config import get_settings
@@ -13,7 +14,11 @@ def test_seed_and_list_activities(client, db):
     by_id = {a["id"]: a for a in r.json()}
     assert by_id["animal_find_01"]["type"] == "match"
     assert by_id["routine_wash_hands"]["type"] == "sequence"
-    assert by_id["talk_board_basic"]["item_count"] == 5
+    content = Path(get_settings().content_dir) / "activities"
+    board = json.loads((content / "talk_board_basic.json").read_text(encoding="utf-8"))
+    assert by_id["talk_board_basic"]["item_count"] == len(board["tiles"])
+    # A routine run records one round per step, so its bound is the step count.
+    assert by_id["routine_wash_hands"]["item_count"] == 4
 
 
 def test_seed_is_idempotent(db):
