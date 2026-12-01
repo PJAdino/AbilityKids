@@ -5,9 +5,11 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import install_error_handlers
+from app.modules.account.router import router as account_router
 from app.modules.activities.router import router as activities_router
 from app.modules.auth.router import router as auth_router
 from app.modules.children.router import router as children_router
+from app.modules.sync.router import router as sync_router
 
 API_PREFIX = "/api/v1"
 
@@ -34,6 +36,8 @@ def create_app() -> FastAPI:
     api.include_router(auth_router)
     api.include_router(children_router)
     api.include_router(activities_router)
+    api.include_router(sync_router)
+    api.include_router(account_router)
     app.include_router(api)
     return app
 

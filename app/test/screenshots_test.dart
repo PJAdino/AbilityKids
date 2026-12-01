@@ -58,6 +58,25 @@ void main() {
     await shot(tester, '25_child_settings');
   }, skip: !_enabled);
 
+  testWidgets('progress dashboard + account', (tester) async {
+    final h = await Harness.create(tester);
+    final id = await h.addChild('Ami');
+    await h.launch(tester);
+    await tapKey(tester, 'place-animal_village');
+    await tapKey(tester, 'activity-animal_find_01');
+    final items = (h.bundle.byId('animal_find_01')! as dynamic).items as List;
+    for (final item in items.take(4)) {
+      await tester.tap(find.byKey(ValueKey('option-${item.correct}')));
+      await settle(tester);
+    }
+    await tapKey(tester, 'finish-home-button');
+    await tapKey(tester, 'home-button');
+    await tapKey(tester, 'grown-ups', settleMs: 400);
+    await passGate(tester);
+    await tapKey(tester, 'progress-$id');
+    await shot(tester, '31_progress');
+  }, skip: !_enabled);
+
   testWidgets('child world, place, finish with sticker, sticker book', (tester) async {
     final h = await Harness.create(tester);
     await h.addChild('Ami', prefs: const ChildPrefs(difficulty: Difficulty.supported));

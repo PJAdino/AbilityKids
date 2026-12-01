@@ -4,11 +4,15 @@ import 'package:uuid/uuid.dart';
 
 import '../features/activity/engine/activity_run.dart';
 import 'db/database.dart';
+import 'sync/sync_service.dart';
 
 /// Writes play to the local database (design §6.2: one attempt row per run, on
 /// completion or exit; taps are never stored). Rows start `dirty` for sync (M4).
 class PlayRecorder {
-  PlayRecorder(this._db, {DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
+  PlayRecorder(this._db, {DateTime Function()? clock, this.onRecorded}) : _clock = clock ?? DateTime.now;
+
+  /// Called after each saved run (schedules a backup).
+  final void Function()? onRecorded;
 
   final AppDatabase _db;
   final DateTime Function() _clock;
@@ -45,10 +49,13 @@ class PlayRecorder {
             ),
           );
     });
+    onRecorded?.call();
     return attemptId;
   }
 
 }
 
-final playRecorderProvider = Provider<PlayRecorder>((ref) => PlayRecorder(ref.watch(databaseProvider)));
+final playRecorderProvider = Provider<PlayRecorder>(
+  (ref) => PlayRecorder(ref.watch(databaseProvider), onRecorded: () => ref.read(syncServiceProvider).schedule()),
+);
 

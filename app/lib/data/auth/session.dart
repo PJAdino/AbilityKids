@@ -54,6 +54,10 @@ class Session extends ChangeNotifier {
   /// so the parent isn't asked for the password twice.
   ({String email, String password})? _pending;
 
+  /// The refresh token stopped working (expired or revoked): sync pauses and
+  /// the grown-ups area asks to log in again. Play is unaffected (design §8.4).
+  bool needsLogin = false;
+
   bool get signedIn => _parentId != null;
   String? get email => _email;
   String? get pendingEmail => _pending?.email;
@@ -87,13 +91,60 @@ class Session extends ChangeNotifier {
 
   Future<void> login(String email, String password) async {
     final t = await _api.login(email: email, password: password, deviceId: deviceId);
-    await _store.write(_kAccess, t.access);
-    await _store.write(_kRefresh, t.refresh);
+    await _saveTokens(t);
     await _store.write(_kParent, t.parentId);
     await _store.write(_kEmail, t.email);
     _parentId = t.parentId;
     _email = t.email;
     _pending = null;
+    needsLogin = false;
+    notifyListeners();
+  }
+
+  Future<void> _saveTokens(Tokens t) async {
+    await _store.write(_kAccess, t.access);
+    await _store.write(_kRefresh, t.refresh);
+  }
+
+  /// Runs an API call with the access token. If it has expired (15 min), swaps
+  /// the refresh token for new ones and tries once more. If that fails too,
+  /// sets [needsLogin] and throws `needs_login`.
+  Future<T> authorized<T>(Future<T> Function(String accessToken) call) async {
+    if (needsLogin) throw const ApiException('needs_login');
+    final access = await _store.read(_kAccess);
+    if (access != null) {
+      try {
+        return await call(access);
+      } on ApiException catch (e) {
+        if (!e.unauthorized) rethrow;
+      }
+    }
+    final refresh = await _store.read(_kRefresh);
+    if (refresh == null) return _loginNeeded();
+    try {
+      final t = await _api.refresh(refreshToken: refresh);
+      await _saveTokens(t);
+      return await call(t.access);
+    } on ApiException catch (e) {
+      if (e.unauthorized) return _loginNeeded();
+      rethrow;
+    }
+  }
+
+  Never _loginNeeded() {
+    needsLogin = true;
+    notifyListeners();
+    throw const ApiException('needs_login');
+  }
+
+  /// Forget everything on this device without calling the server (the account is already gone).
+  Future<void> clearLocal() async {
+    for (final k in [_kAccess, _kRefresh, _kParent, _kEmail]) {
+      await _store.write(k, null);
+    }
+    _parentId = null;
+    _email = null;
+    needsLogin = false;
     notifyListeners();
   }
 
@@ -108,12 +159,7 @@ class Session extends ChangeNotifier {
         debugPrint('logout offline or failed: ${e.code}');
       }
     }
-    for (final k in [_kAccess, _kRefresh, _kParent, _kEmail]) {
-      await _store.write(k, null);
-    }
-    _parentId = null;
-    _email = null;
-    notifyListeners();
+    await clearLocal();
   }
 }
 

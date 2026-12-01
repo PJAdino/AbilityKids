@@ -6,6 +6,8 @@ import 'package:abilitykids/data/auth/session.dart';
 import 'package:abilitykids/data/children_repository.dart';
 import 'package:abilitykids/data/content/content_repository.dart';
 import 'package:abilitykids/data/db/database.dart';
+import 'package:abilitykids/data/sync/sync_api.dart';
+import 'package:abilitykids/data/sync/sync_service.dart';
 import 'package:abilitykids/features/activity/engine/preferences.dart';
 import 'package:abilitykids/main.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
@@ -67,11 +69,113 @@ class FakeAuthApi implements AuthApi {
 
   @override
   Future<void> logout({required String accessToken, required String refreshToken}) async => calls.add('logout');
+
+  /// Set to false to simulate an expired/revoked refresh token.
+  bool refreshWorks = true;
+
+  @override
+  Future<Tokens> refresh({required String refreshToken}) async {
+    calls.add('refresh');
+    if (!refreshWorks) throw const ApiException('unauthorized', '', 401);
+    return Tokens(access: 'a2', refresh: 'r2', parentId: 'parent-1', email: 'test@example.com');
+  }
+}
+
+/// An in-memory server following the sync rules (docs/01 §8): last write wins
+/// for children and preferences, insert-or-ignore for sessions and attempts,
+/// pull by sequence number, no echo of what was just pushed. One parent.
+class FakeSyncServer implements SyncApi {
+  int seq = 0;
+  int calls = 0;
+  bool offline = false;
+  Set<String> validTokens = {'a', 'a2'};
+  final children = <String, Map<String, dynamic>>{};
+  final prefs = <String, Map<String, dynamic>>{};
+  final sessions = <String, Map<String, dynamic>>{};
+  final attempts = <String, Map<String, dynamic>>{};
+  bool accountDeleted = false;
+
+  // Same rule as the server: ties go to the incoming write.
+  static bool _newer(Map<String, dynamic> incoming, Map<String, dynamic>? existing) =>
+      existing == null ||
+      !DateTime.parse(incoming['updated_at'] as String).isBefore(DateTime.parse(existing['updated_at'] as String));
+
+  void _check(String token) {
+    calls++;
+    if (offline) throw const ApiException('network');
+    if (!validTokens.contains(token)) throw const ApiException('unauthorized', '', 401);
+  }
+
+  @override
+  Future<Map<String, dynamic>> sync(String token, Map<String, dynamic> body) async {
+    _check(token);
+    final push = body['push'] as Map<String, dynamic>;
+    List<Map<String, dynamic>> list(String k) => (push[k] as List).cast<Map<String, dynamic>>();
+    final accepted = {'children': <String>[], 'preferences': <String>[], 'sessions': <String>[], 'attempts': <String>[]};
+    for (final c in list('children')) {
+      final id = c['id'] as String;
+      if (_newer(c, children[id]) || (c['deleted_at'] != null && children[id]?['deleted_at'] == null)) {
+        children[id] = {...c, 'deleted_at': children[id]?['deleted_at'] ?? c['deleted_at'], '_seq': ++seq};
+      }
+      accepted['children']!.add(id);
+    }
+    for (final p in list('preferences')) {
+      final id = p['child_id'] as String;
+      if (_newer(p, prefs[id])) prefs[id] = {...p, '_seq': ++seq};
+      accepted['preferences']!.add(id);
+    }
+    for (final s in list('sessions')) {
+      sessions.putIfAbsent(s['id'] as String, () => {...s, '_seq': ++seq});
+      accepted['sessions']!.add(s['id'] as String);
+    }
+    for (final a in list('attempts')) {
+      attempts.putIfAbsent(a['id'] as String, () => {...a, '_seq': ++seq});
+      accepted['attempts']!.add(a['id'] as String);
+    }
+    final cursor = body['cursor'] as int? ?? 0;
+    List<Map<String, dynamic>> since(Map<String, Map<String, dynamic>> rows, String idKey, String acceptedKey) => [
+          for (final r in rows.values)
+            if ((r['_seq'] as int) > cursor && !accepted[acceptedKey]!.contains(r[idKey])) {...r}..remove('_seq'),
+        ];
+    return {
+      'cursor': seq,
+      'accepted': accepted,
+      'rejected': <Map<String, dynamic>>[],
+      'pull': {
+        'children': since(children, 'id', 'children'),
+        'preferences': since(prefs, 'child_id', 'preferences'),
+        'attempts': since(attempts, 'id', 'attempts'),
+      },
+      'has_more': false,
+    };
+  }
+
+  @override
+  Future<void> deleteAccount(String token, String password) async {
+    _check(token);
+    if (password != 'correct-horse') throw const ApiException('invalid_credentials', '', 403);
+    children.clear();
+    prefs.clear();
+    sessions.clear();
+    attempts.clear();
+    accountDeleted = true;
+  }
+}
+
+/// SyncService for widget tests: records schedule() calls instead of starting
+/// 30-second timers that would outlive the test.
+class TestSyncService extends SyncService {
+  TestSyncService(super.db, super.api, super.session);
+
+  int scheduled = 0;
+
+  @override
+  void schedule([Duration delay = const Duration(seconds: 30)]) => scheduled++;
 }
 
 /// Everything a widget test needs: in-memory database, silent audio, fake server.
 class Harness {
-  Harness._(this.container, this.db, this.audio, this.api, this.session, this.bundle);
+  Harness._(this.container, this.db, this.audio, this.api, this.session, this.bundle, this.server);
 
   final ProviderContainer container;
   final AppDatabase db;
@@ -79,6 +183,7 @@ class Harness {
   final FakeAuthApi api;
   final Session session;
   final ContentBundle bundle;
+  final FakeSyncServer server;
 
   ChildrenRepository get children => container.read(childrenRepositoryProvider);
 
@@ -98,17 +203,20 @@ class Harness {
     }
     final session = Session(api, store);
     await session.load();
+    final server = FakeSyncServer();
     final container = ProviderContainer(overrides: [
       contentProvider.overrideWith((ref) async => bundle),
       databaseProvider.overrideWithValue(db),
       audioProvider.overrideWithValue(audio),
       sessionProvider.overrideWithValue(session),
+      syncApiProvider.overrideWithValue(server),
+      syncServiceProvider.overrideWith((ref) => TestSyncService(db, server, session)),
     ]);
     addTearDown(() async {
       container.dispose();
       await db.close();
     });
-    return Harness._(container, db, audio, api, session, bundle);
+    return Harness._(container, db, audio, api, session, bundle, server);
   }
 
   /// Adds a child (with age-default preferences, optionally overridden).

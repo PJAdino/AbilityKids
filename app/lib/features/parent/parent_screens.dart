@@ -4,10 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/audio.dart';
 import '../../core/theme.dart';
+import '../../data/api/auth_api.dart';
 import '../../data/auth/session.dart';
 import '../../data/children_repository.dart';
 import '../../data/content/content_repository.dart';
 import '../../data/db/database.dart';
+import '../../data/sync/sync_api.dart';
+import '../../data/sync/sync_service.dart';
 import '../../shared/ak_image.dart';
 import '../../shared/effects.dart';
 import '../../shared/guide.dart';
@@ -16,6 +19,7 @@ import '../activity/engine/preferences.dart';
 import '../activity/engine/presentation.dart';
 import '../child/child_screens.dart';
 import '../child/play_time.dart';
+import 'sync_status.dart';
 
 /// Grown-ups area frame: a plain app bar and a "back to playing" exit.
 class _ParentFrame extends StatelessWidget {
@@ -69,6 +73,7 @@ class ChildrenListScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(AkSizes.pagePadding, 8, AkSizes.pagePadding, 100),
         children: [
+          const Padding(padding: EdgeInsets.only(bottom: 12), child: SyncStatusLine()),
           if (children.isEmpty) ...[
             const SizedBox(height: 24),
             const Center(child: GuideBuddy(size: 110)),
@@ -97,6 +102,12 @@ class ChildrenListScreen extends ConsumerWidget {
                               Text(ageLabel(c.ageRange), style: text.bodyMedium!.copyWith(color: AkColors.inkSoft)),
                             ],
                           ),
+                        ),
+                        IconButton(
+                          key: ValueKey('progress-${c.id}'),
+                          tooltip: 'Progress',
+                          icon: const Icon(Icons.insights_outlined),
+                          onPressed: () => context.go('/parent/child/${c.id}/progress'),
                         ),
                         IconButton(
                           key: ValueKey('edit-${c.id}'),
@@ -489,41 +500,108 @@ class _LivePreview extends ConsumerWidget {
 
 // ---------------------------------------------------------------------------
 
-class AccountScreen extends ConsumerWidget {
+class AccountScreen extends ConsumerStatefulWidget {
   const AccountScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final session = ref.watch(sessionProvider);
-    final text = Theme.of(context).textTheme;
-    Future<void> logout() async {
-      final choice = await showDialog<String>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Log out?'),
-          content: const Text(
-              'Keep the children and their play on this phone, or remove them? Removing can\'t be undone '
-              'for anything not yet backed up.'),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-            TextButton(
-              key: const ValueKey('logout-remove'),
-              onPressed: () => Navigator.pop(ctx, 'remove'),
-              child: const Text('Remove'),
-            ),
-            FilledButton(
-              key: const ValueKey('logout-keep'),
-              onPressed: () => Navigator.pop(ctx, 'keep'),
-              child: const Text('Keep'),
+  ConsumerState<AccountScreen> createState() => _AccountScreenState();
+}
+
+class _AccountScreenState extends ConsumerState<AccountScreen> {
+  String? _message;
+
+  Future<String?> _askPassword({required String title, required String body, required String action, bool danger = false}) {
+    final ctrl = TextEditingController();
+    return showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(body),
+            const SizedBox(height: 12),
+            TextField(
+              key: const ValueKey('confirm-password'),
+              controller: ctrl,
+              obscureText: true,
+              decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder()),
             ),
           ],
         ),
-      );
-      if (choice == null) return;
-      if (choice == 'remove') await ref.read(childrenRepositoryProvider).wipeLocal();
-      await session.logout();
-    }
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          FilledButton(
+            key: const ValueKey('confirm-action'),
+            style: danger ? FilledButton.styleFrom(backgroundColor: Colors.red.shade700) : null,
+            onPressed: () => Navigator.pop(ctx, ctrl.text),
+            child: Text(action),
+          ),
+        ],
+      ),
+    );
+  }
 
+  Future<void> _relogin() async {
+    final session = ref.read(sessionProvider);
+    final pw = await _askPassword(title: 'Log in again', body: 'For backup to continue.', action: 'Log in');
+    if (pw == null || pw.isEmpty) return;
+    try {
+      await session.login(session.email!, pw);
+      setState(() => _message = null);
+      await ref.read(syncServiceProvider).syncNow();
+    } on ApiException catch (e) {
+      setState(() => _message = e.friendly);
+    }
+  }
+
+  Future<void> _deleteAccount() async {
+    final pw = await _askPassword(
+      title: 'Delete account?',
+      body: 'This permanently deletes your account, every child profile and all play history, on our '
+          "server and on this phone. It can't be undone.",
+      action: 'Delete everything',
+      danger: true,
+    );
+    if (pw == null || pw.isEmpty) return;
+    final session = ref.read(sessionProvider);
+    try {
+      await session.authorized((t) => ref.read(syncApiProvider).deleteAccount(t, pw));
+      await ref.read(childrenRepositoryProvider).wipeLocal();
+      await session.clearLocal();
+    } on ApiException catch (e) {
+      setState(() => _message = e.code == 'invalid_credentials' ? 'That password isn\'t right.' : e.friendly);
+    }
+  }
+
+  Future<void> _logout() async {
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Log out?'),
+        content: const Text(
+            "Keep the children and their play on this phone, or remove them? Anything not yet backed up "
+            "can't be recovered after removing."),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(key: const ValueKey('logout-remove'), onPressed: () => Navigator.pop(ctx, 'remove'), child: const Text('Remove')),
+          FilledButton(key: const ValueKey('logout-keep'), onPressed: () => Navigator.pop(ctx, 'keep'), child: const Text('Keep')),
+        ],
+      ),
+    );
+    if (choice == null) return;
+    // Back up first, so "remove" loses as little as possible.
+    await ref.read(syncServiceProvider).syncNow();
+    if (choice == 'remove') await ref.read(childrenRepositoryProvider).wipeLocal();
+    await ref.read(sessionProvider).logout();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final session = ref.watch(sessionProvider);
+    final sync = ref.watch(syncServiceProvider);
+    final text = Theme.of(context).textTheme;
     return _ParentFrame(
       title: 'Account',
       back: '/parent',
@@ -534,14 +612,49 @@ class AccountScreen extends ConsumerWidget {
           Text(session.email ?? '', style: text.titleLarge),
           const SizedBox(height: 24),
           Text('Backup', style: text.titleMedium),
-          const Text('Play is saved on this phone. Backup to the server arrives in the next update.'),
-          const SizedBox(height: 24),
+          const SizedBox(height: 4),
+          const SyncStatusLine(),
+          const SizedBox(height: 8),
+          ListenableBuilder(
+            listenable: Listenable.merge([sync, session]),
+            builder: (context, _) => session.needsLogin
+                ? FilledButton.icon(
+                    key: const ValueKey('relogin'),
+                    icon: const Icon(Icons.login),
+                    label: const Text('Log in again'),
+                    onPressed: _relogin,
+                  )
+                : OutlinedButton.icon(
+                    key: const ValueKey('sync-now'),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
+                    icon: const Icon(Icons.cloud_upload_outlined),
+                    label: const Text('Back up now'),
+                    onPressed: sync.running ? null : () => sync.syncNow(),
+                  ),
+          ),
+          if (_message != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(_message!, key: const ValueKey('account-message'), style: TextStyle(color: Colors.red.shade800)),
+            ),
+          const SizedBox(height: 32),
           OutlinedButton.icon(
             key: const ValueKey('logout'),
             style: OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
             icon: const Icon(Icons.logout),
             label: const Text('Log out'),
-            onPressed: logout,
+            onPressed: _logout,
+          ),
+          const SizedBox(height: 32),
+          Text('Your data', style: text.titleMedium),
+          const Text('You can delete your account and everything in it at any time.'),
+          const SizedBox(height: 8),
+          TextButton.icon(
+            key: const ValueKey('delete-account'),
+            style: TextButton.styleFrom(foregroundColor: Colors.red.shade800, alignment: Alignment.centerLeft),
+            icon: const Icon(Icons.delete_forever_outlined),
+            label: const Text('Delete account and all data'),
+            onPressed: _deleteAccount,
           ),
         ],
       ),

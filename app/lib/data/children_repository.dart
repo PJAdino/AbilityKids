@@ -5,6 +5,7 @@ import 'package:uuid/uuid.dart';
 import '../features/activity/engine/preferences.dart';
 import 'content/content_repository.dart';
 import 'db/database.dart';
+import 'sync/sync_service.dart';
 
 /// Avatars a child can pick (same list as the API).
 const avatars = ['lion', 'elephant', 'giraffe', 'zebra', 'monkey', 'hippo', 'turtle', 'parrot'];
@@ -15,7 +16,10 @@ String avatarAsset(String id) => 'assets/avatars/$id.png';
 /// Child profiles and their preferences, on the device (offline OK, design §3.1).
 /// Every change is marked dirty; Day 4 sync pushes it to the server.
 class ChildrenRepository {
-  ChildrenRepository(this._db, {DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
+  ChildrenRepository(this._db, {DateTime Function()? clock, this.onChanged}) : _clock = clock ?? DateTime.now;
+
+  /// Called after a parent edits a profile or settings (schedules a backup).
+  final void Function()? onChanged;
 
   final AppDatabase _db;
   final DateTime Function() _clock;
@@ -44,24 +48,30 @@ class ChildrenRepository {
           ));
       await _writePrefs(id, ChildPrefs.defaultsForAge(ageRange), now);
     });
+    onChanged?.call();
     return id;
   }
 
-  Future<void> update(String id, {required String nickname, required String ageRange, required String avatarId}) =>
-      (_db.update(_db.children)..where((c) => c.id.equals(id))).write(ChildrenCompanion(
-        nickname: Value(nickname.trim()),
-        ageRange: Value(ageRange),
-        avatarId: Value(avatarId),
-        updatedAt: Value(_clock()),
-        dirty: const Value(true),
-      ));
+  Future<void> update(String id, {required String nickname, required String ageRange, required String avatarId}) async {
+    await (_db.update(_db.children)..where((c) => c.id.equals(id))).write(ChildrenCompanion(
+      nickname: Value(nickname.trim()),
+      ageRange: Value(ageRange),
+      avatarId: Value(avatarId),
+      updatedAt: Value(_clock()),
+      dirty: const Value(true),
+    ));
+    onChanged?.call();
+  }
 
   /// Soft delete: hidden at once, removed from the server on sync, purged there after 30 days.
-  Future<void> delete(String id) => (_db.update(_db.children)..where((c) => c.id.equals(id))).write(ChildrenCompanion(
-        deletedAt: Value(_clock()),
-        updatedAt: Value(_clock()),
-        dirty: const Value(true),
-      ));
+  Future<void> delete(String id) async {
+    await (_db.update(_db.children)..where((c) => c.id.equals(id))).write(ChildrenCompanion(
+      deletedAt: Value(_clock()),
+      updatedAt: Value(_clock()),
+      dirty: const Value(true),
+    ));
+    onChanged?.call();
+  }
 
   Stream<ChildPrefs> watchPrefs(String childId) =>
       (_db.select(_db.childPreferences)..where((p) => p.childId.equals(childId))).watchSingleOrNull().map(
@@ -73,7 +83,10 @@ class ChildrenRepository {
     return row == null ? const ChildPrefs() : prefsFromRow(row);
   }
 
-  Future<void> savePrefs(String childId, ChildPrefs p) => _writePrefs(childId, p, _clock());
+  Future<void> savePrefs(String childId, ChildPrefs p) async {
+    await _writePrefs(childId, p, _clock());
+    onChanged?.call();
+  }
 
   Future<void> _writePrefs(String childId, ChildPrefs p, DateTime now) =>
       _db.into(_db.childPreferences).insertOnConflictUpdate(ChildPreferencesCompanion.insert(
@@ -154,7 +167,12 @@ class RewardsRepository {
   }
 }
 
-final childrenRepositoryProvider = Provider<ChildrenRepository>((ref) => ChildrenRepository(ref.watch(databaseProvider)));
+final childrenRepositoryProvider = Provider<ChildrenRepository>(
+  (ref) => ChildrenRepository(
+    ref.watch(databaseProvider),
+    onChanged: () => ref.read(syncServiceProvider).schedule(const Duration(seconds: 5)),
+  ),
+);
 final rewardsRepositoryProvider = Provider<RewardsRepository>((ref) => RewardsRepository(ref.watch(databaseProvider)));
 
 final childrenProvider = StreamProvider<List<ChildRow>>((ref) => ref.watch(childrenRepositoryProvider).watchChildren());
@@ -165,6 +183,11 @@ final childProvider = StreamProvider.family<ChildRow?, String>(
 
 final prefsProvider = StreamProvider.family<ChildPrefs, String>(
   (ref, id) => ref.watch(childrenRepositoryProvider).watchPrefs(id),
+);
+
+/// All of a child's play records (for the parent dashboard).
+final attemptsProvider = StreamProvider.family<List<AttemptRow>, String>(
+  (ref, childId) => ref.watch(rewardsRepositoryProvider).watchAttempts(childId),
 );
 
 final rewardsProvider = StreamProvider.family<Rewards, String>((ref, childId) async* {

@@ -500,7 +500,7 @@ Fixed footer copy: *"This shows what [nickname] did in AbilityKids. It isn't an 
 
 1. Every record has a client-generated UUID, so pushes are idempotent.
 2. Attempts and sessions are **append-only**: insert-or-ignore, so there are never conflicts.
-3. Children and preferences are **last-write-wins** on `updated_at` (good enough for one or two parent devices).
+3. Children and preferences are **last-write-wins** on `updated_at` (good enough for one or two parent devices). Ties go to the incoming write (devices store times to the second), and a deletion always applies and is never undone by an older device.
 4. Pull uses a **server sequence number** (`server_seq`), not timestamps, so device clock drift can't lose changes.
 5. Sync is never required for anything a child does.
 
