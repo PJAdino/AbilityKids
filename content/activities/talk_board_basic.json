@@ -6,11 +6,12 @@
   "environment": "talk_board",
   "skill_area": "communication",
   "title": "Talk board",
+  "icon": "images/talk/talk.png",
   "tiles": [
-    { "id": "water", "image": "images/talk/water.png", "label": "Water", "phrase": "I want water", "audio": "audio/en/i_want_water.m4a" },
-    { "id": "food", "image": "images/talk/food.png", "label": "Food", "phrase": "I'm hungry", "audio": "audio/en/im_hungry.m4a" },
-    { "id": "help", "image": "images/talk/help.png", "label": "Help", "phrase": "Help me please", "audio": "audio/en/help_me.m4a" },
-    { "id": "toilet", "image": "images/talk/toilet.png", "label": "Toilet", "phrase": "I need the toilet", "audio": "audio/en/need_toilet.m4a" },
-    { "id": "play", "image": "images/talk/play.png", "label": "Play", "phrase": "I want to play", "audio": "audio/en/want_play.m4a" }
+    { "id": "water", "image": "images/talk/water.png", "label": "Water", "phrase": "I want water", "audio": "audio/en/i_want_water.wav" },
+    { "id": "food", "image": "images/talk/food.png", "label": "Food", "phrase": "I'm hungry", "audio": "audio/en/im_hungry.wav" },
+    { "id": "help", "image": "images/talk/help.png", "label": "Help", "phrase": "Help me please", "audio": "audio/en/help_me.wav" },
+    { "id": "toilet", "image": "images/talk/toilet.png", "label": "Toilet", "phrase": "I need the toilet", "audio": "audio/en/need_toilet.wav" },
+    { "id": "play", "image": "images/talk/play.png", "label": "Play", "phrase": "I want to play", "audio": "audio/en/want_play.wav" }
   ]
 }

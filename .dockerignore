@@ -5,5 +5,7 @@
 !backend/app/**
 !backend/docker-entrypoint.sh
 !content/**
+# The API only seeds the catalogue from JSON; pictures and audio ship in the app.
+content/media
 **/__pycache__
 **/*.pyc

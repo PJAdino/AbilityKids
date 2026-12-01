@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "lines": {
+    "praise": [
+      { "text": "Well done!", "audio": "audio/en/ui/well_done.wav" },
+      { "text": "Great job!", "audio": "audio/en/ui/great_job.wav" },
+      { "text": "You did it!", "audio": "audio/en/ui/you_did_it.wav" }
+    ],
+    "try_again": [
+      { "text": "Let's try again.", "audio": "audio/en/ui/try_again.wav" },
+      { "text": "Almost! Try once more.", "audio": "audio/en/ui/try_once_more.wav" }
+    ],
+    "hint": [
+      { "text": "Look here.", "audio": "audio/en/ui/look_here.wav" }
+    ],
+    "demonstrate": [
+      { "text": "Watch me. Now you try.", "audio": "audio/en/ui/watch_me.wav" }
+    ],
+    "watch_first": [
+      { "text": "Watch me first.", "audio": "audio/en/ui/watch_first.wav" }
+    ],
+    "your_turn": [
+      { "text": "Now it's your turn!", "audio": "audio/en/ui/your_turn.wav" }
+    ],
+    "talk_prompt": [
+      { "text": "What do you want to say?", "audio": "audio/en/ui/what_to_say.wav" }
+    ],
+    "complete": [
+      { "text": "All done! Wonderful!", "audio": "audio/en/ui/all_done.wav" }
+    ]
+  }
+}

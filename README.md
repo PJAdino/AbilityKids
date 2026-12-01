@@ -49,7 +49,16 @@ Tests use the `abilitykids_test` database created by `backend/docker/initdb/`. I
 python tools/validate_content.py content          # schema + references + media check
 python tools/audio_script.py content              # list of voice clips to record
 python tools/sync_content.py                      # copy content into the app (run before flutter run/build)
+python tools/generate_sfx.py                      # rebuild the app's sound effects (pure Python)
 ```
+
+Voice clips are generated placeholders until real recordings exist (see [content/media/CREDITS.md](content/media/CREDITS.md)). To generate missing clips, download [Piper](https://github.com/rhasspy/piper/releases) and the `en_GB-cori-high` voice, then:
+
+```powershell
+python tools/generate_voice.py content --piper path\to\piper.exe --model path\to\en_GB-cori-high.onnx
+```
+
+A real recording saved at the same path replaces a generated clip.
 
 ## Run the app
 
@@ -59,6 +68,14 @@ cd app
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs   # only after changing database tables
 flutter run
+```
+
+Screen renders without a phone: `$env:SCREENSHOTS=1; flutter test test/screenshots_test.dart --update-goldens` writes PNGs to `app/test/screenshots/`.
+
+**OneDrive:** if the repo lives in a OneDrive folder, OneDrive locks Android build files and builds fail with "Unable to delete directory". Keep `app/build` outside OneDrive with a junction (once):
+
+```powershell
+cmd /c "rmdir /s /q app\build & mklink /J app\build %LOCALAPPDATA%\AbilityKids\app-build"
 ```
 
 ## Milestones

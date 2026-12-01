@@ -7,15 +7,15 @@
   "skill_area": "independence",
   "title": "Washing hands",
   "icon": "images/routines/soap.png",
-  "instruction": { "text": "Put the pictures in order", "audio": "audio/en/put_in_order.m4a" },
+  "instruction": { "text": "Put the pictures in order", "audio": "audio/en/put_in_order.wav" },
   "items": [
     {
       "id": "wash_hands",
       "steps": [
-        { "id": "tap_on", "image": "images/routines/tap_on.png", "label": "Turn on the tap", "audio": "audio/en/turn_on_tap.m4a" },
-        { "id": "soap", "image": "images/routines/soap.png", "label": "Use soap", "audio": "audio/en/use_soap.m4a" },
-        { "id": "rinse", "image": "images/routines/rinse.png", "label": "Rinse", "audio": "audio/en/rinse.m4a" },
-        { "id": "dry", "image": "images/routines/dry.png", "label": "Dry your hands", "audio": "audio/en/dry_hands.m4a" }
+        { "id": "tap_on", "image": "images/routines/tap_on.png", "label": "Turn on the tap", "audio": "audio/en/turn_on_tap.wav" },
+        { "id": "soap", "image": "images/routines/soap.png", "label": "Use soap", "audio": "audio/en/use_soap.wav" },
+        { "id": "rinse", "image": "images/routines/rinse.png", "label": "Rinse", "audio": "audio/en/rinse.wav" },
+        { "id": "dry", "image": "images/routines/dry.png", "label": "Dry your hands", "audio": "audio/en/dry_hands.wav" }
       ],
       "core_steps": ["tap_on", "soap", "dry"]
     }

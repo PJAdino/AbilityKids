@@ -55,7 +55,7 @@
   "$defs": {
     "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_]{1,62}$" },
     "imagePath": { "type": "string", "pattern": "^images/[a-z0-9_/]+\\.(png|webp)$" },
-    "audioPath": { "type": "string", "pattern": "^audio/en/[a-z0-9_/]+\\.(m4a|mp3|ogg)$" },
+    "audioPath": { "type": "string", "pattern": "^audio/en/[a-z0-9_/]+\\.(wav|m4a|mp3|ogg)$" },
     "media": {
       "type": "object",
       "properties": {
