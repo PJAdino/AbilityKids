@@ -5,7 +5,9 @@ Usage:
     python tools/audio_script.py content --csv out.csv   # write a recording sheet
 
 Recording tips: quiet room, phone 20 cm from mouth, warm and slow voice,
-save as .m4a with the exact file name shown, into content/media/<path>.
+save with the exact file name shown, into content/media/<path>.
+Until real recordings exist, tools/generate_voice.py fills the gaps with a
+synthetic voice.
 """
 
 import argparse
@@ -35,6 +37,11 @@ def collect(content: Path) -> dict[str, str]:
                 add(option.get("audio"), option.get("label", ""))
         for tile in doc.get("tiles", []):
             add(tile.get("audio"), tile.get("phrase", ""))
+    voice = content / "voice.json"
+    if voice.is_file():
+        for lines in json.loads(voice.read_text(encoding="utf-8"))["lines"].values():
+            for line in lines:
+                add(line.get("audio"), line.get("text", ""))
     return clips
 
 

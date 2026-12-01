@@ -7,11 +7,11 @@
   "skill_area": "communication",
   "title": "Find the animal",
   "icon": "images/animals/elephant.png",
-  "instruction": { "text": "Find the animal", "audio": "audio/en/find_the_animal.m4a" },
+  "instruction": { "text": "Find the animal", "audio": "audio/en/find_the_animal.wav" },
   "items": [
     {
       "id": "elephant",
-      "prompt": { "text": "Elephant", "image": "images/animals/elephant.png", "audio": "audio/en/elephant.m4a" },
+      "prompt": { "text": "Elephant", "image": "images/animals/elephant.png", "audio": "audio/en/elephant.wav" },
       "correct": "elephant",
       "options": [
         { "id": "elephant", "image": "images/animals/elephant.png", "label": "Elephant" },
@@ -19,11 +19,11 @@
         { "id": "giraffe", "image": "images/animals/giraffe.png", "label": "Giraffe" },
         { "id": "zebra", "image": "images/animals/zebra.png", "label": "Zebra" }
       ],
-      "hint": { "text": "Look at the elephant", "audio": "audio/en/hint_look_elephant.m4a" }
+      "hint": { "text": "Look at the elephant", "audio": "audio/en/hint_look_elephant.wav" }
     },
     {
       "id": "lion",
-      "prompt": { "text": "Lion", "image": "images/animals/lion.png", "audio": "audio/en/lion.m4a" },
+      "prompt": { "text": "Lion", "image": "images/animals/lion.png", "audio": "audio/en/lion.wav" },
       "correct": "lion",
       "options": [
         { "id": "lion", "image": "images/animals/lion.png", "label": "Lion" },
@@ -31,11 +31,11 @@
         { "id": "hippo", "image": "images/animals/hippo.png", "label": "Hippo" },
         { "id": "elephant", "image": "images/animals/elephant.png", "label": "Elephant" }
       ],
-      "hint": { "text": "Look at the lion", "audio": "audio/en/hint_look_lion.m4a" }
+      "hint": { "text": "Look at the lion", "audio": "audio/en/hint_look_lion.wav" }
     },
     {
       "id": "giraffe",
-      "prompt": { "text": "Giraffe", "image": "images/animals/giraffe.png", "audio": "audio/en/giraffe.m4a" },
+      "prompt": { "text": "Giraffe", "image": "images/animals/giraffe.png", "audio": "audio/en/giraffe.wav" },
       "correct": "giraffe",
       "options": [
         { "id": "giraffe", "image": "images/animals/giraffe.png", "label": "Giraffe" },
@@ -43,11 +43,11 @@
         { "id": "monkey", "image": "images/animals/monkey.png", "label": "Monkey" },
         { "id": "lion", "image": "images/animals/lion.png", "label": "Lion" }
       ],
-      "hint": { "text": "Look at the giraffe", "audio": "audio/en/hint_look_giraffe.m4a" }
+      "hint": { "text": "Look at the giraffe", "audio": "audio/en/hint_look_giraffe.wav" }
     },
     {
       "id": "zebra",
-      "prompt": { "text": "Zebra", "image": "images/animals/zebra.png", "audio": "audio/en/zebra.m4a" },
+      "prompt": { "text": "Zebra", "image": "images/animals/zebra.png", "audio": "audio/en/zebra.wav" },
       "correct": "zebra",
       "options": [
         { "id": "zebra", "image": "images/animals/zebra.png", "label": "Zebra" },
@@ -55,11 +55,11 @@
         { "id": "giraffe", "image": "images/animals/giraffe.png", "label": "Giraffe" },
         { "id": "elephant", "image": "images/animals/elephant.png", "label": "Elephant" }
       ],
-      "hint": { "text": "Look at the zebra", "audio": "audio/en/hint_look_zebra.m4a" }
+      "hint": { "text": "Look at the zebra", "audio": "audio/en/hint_look_zebra.wav" }
     },
     {
       "id": "monkey",
-      "prompt": { "text": "Monkey", "image": "images/animals/monkey.png", "audio": "audio/en/monkey.m4a" },
+      "prompt": { "text": "Monkey", "image": "images/animals/monkey.png", "audio": "audio/en/monkey.wav" },
       "correct": "monkey",
       "options": [
         { "id": "monkey", "image": "images/animals/monkey.png", "label": "Monkey" },
@@ -67,7 +67,7 @@
         { "id": "hippo", "image": "images/animals/hippo.png", "label": "Hippo" },
         { "id": "zebra", "image": "images/animals/zebra.png", "label": "Zebra" }
       ],
-      "hint": { "text": "Look at the monkey", "audio": "audio/en/hint_look_monkey.m4a" }
+      "hint": { "text": "Look at the monkey", "audio": "audio/en/hint_look_monkey.wav" }
     }
   ],
   "sticker_id": "sticker_elephant",

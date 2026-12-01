@@ -11,6 +11,7 @@ class ContentBundle {
     required List<ActivityDef> activities,
     required this.stickers,
     required this.suggestions,
+    this.voice = const {},
   }) : activities = List.unmodifiable(activities),
        _byId = {for (final a in activities) a.id: a};
 
@@ -19,6 +20,7 @@ class ContentBundle {
     required Iterable<String> activityJsons,
     required String rewardsJson,
     required String suggestionsJson,
+    String? voiceJson,
   }) {
     final activities =
         activityJsons.map((s) => ActivityDef.fromJson(jsonDecode(s) as Map<String, dynamic>)).toList()
@@ -35,12 +37,24 @@ class ContentBundle {
         for (final s in (suggestions['suggestions'] as List).cast<Map<String, dynamic>>())
           s['id'] as String: s['text'] as String,
       },
+      voice: voiceJson == null ? const {} : _parseVoice(voiceJson),
     );
+  }
+
+  static Map<String, List<MediaRef>> _parseVoice(String json) {
+    final lines = (jsonDecode(json) as Map<String, dynamic>)['lines'] as Map<String, dynamic>;
+    return {
+      for (final e in lines.entries)
+        e.key: [for (final l in (e.value as List).cast<Map<String, dynamic>>()) MediaRef.fromJson(l)],
+    };
   }
 
   final List<ActivityDef> activities;
   final Map<String, Sticker> stickers;
   final Map<String, String> suggestions;
+
+  /// App voice lines by kind: praise, try_again, hint, demonstrate, complete (content/voice.json).
+  final Map<String, List<MediaRef>> voice;
   final Map<String, ActivityDef> _byId;
 
   ActivityDef? byId(String id) => _byId[id];
@@ -68,6 +82,9 @@ class ContentRepository {
       activityJsons: activityJsons,
       rewardsJson: await _bundle.loadString('$root/rewards.json'),
       suggestionsJson: await _bundle.loadString('$root/suggestions.json'),
+      voiceJson: manifest.listAssets().contains('$root/voice.json')
+          ? await _bundle.loadString('$root/voice.json')
+          : null,
     );
   }
 }

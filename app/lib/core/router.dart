@@ -1,16 +1,17 @@
 import 'package:go_router/go_router.dart';
 
-import '../features/content_check/content_check_screen.dart';
+import '../features/activity/activity_screen.dart';
+import '../features/playground/playground_screen.dart';
 
 GoRouter buildRouter() => GoRouter(
   routes: [
     GoRoute(
       path: '/',
-      builder: (context, state) => const ContentCheckScreen(),
+      builder: (context, state) => const PlaygroundScreen(),
       routes: [
         GoRoute(
-          path: 'activity/:id',
-          builder: (context, state) => ActivityPreviewScreen(activityId: state.pathParameters['id']!),
+          path: 'play/:id',
+          builder: (context, state) => ActivityScreen(activityId: state.pathParameters['id']!),
         ),
       ],
     ),

@@ -13,5 +13,6 @@ ContentBundle loadRepoContent() {
     activityJsons: activityFiles.map((f) => f.readAsStringSync()),
     rewardsJson: File('${root.path}/rewards.json').readAsStringSync(),
     suggestionsJson: File('${root.path}/suggestions.json').readAsStringSync(),
+    voiceJson: File('${root.path}/voice.json').readAsStringSync(),
   );
 }

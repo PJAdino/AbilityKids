@@ -70,10 +70,25 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Baloo 2 (SIL OFL, see assets/fonts/Baloo2-OFL.txt). One variable file;
+  # weights are applied through font variations in lib/core/theme.dart.
+  fonts:
+    - family: Baloo2
+      fonts:
+        - asset: assets/fonts/Baloo2-Variable.ttf
+
   # Content is copied from ../content by tools/sync_content.py, which also
-  # rewrites this list. Don't edit between the markers by hand.
+  # rewrites the generated block. Don't edit between the markers by hand.
   assets:
+    - assets/ui/
+    - assets/sfx/
     # BEGIN generated content assets (tools/sync_content.py)
     - assets/content/
     - assets/content/activities/
+    - assets/content/media/audio/en/
+    - assets/content/media/audio/en/ui/
+    - assets/content/media/images/animals/
+    - assets/content/media/images/routines/
+    - assets/content/media/images/stickers/
+    - assets/content/media/images/talk/
     # END generated content assets

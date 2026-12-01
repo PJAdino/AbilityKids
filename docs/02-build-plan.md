@@ -29,6 +29,7 @@ Every day ends with a milestone. A milestone is reached only when **all** of the
 | **M2 Engine** (Day 2) | `v0.2.0` | All 3 activity formats playable offline; preferences change presentation; help ladder works |
 | **M3 Experience** (Day 3) | `v0.3.0` | Register → child profiles → play → stickers, all on a phone; parental gate works |
 | **M4 Sync & dashboard** (Day 4) | `v0.4.0` | Airplane-mode play syncs on reconnect without duplicates; dashboard correct; deletion works |
+| **Content pack** (after M4) | `v0.4.5` | 5+ routines, 2+ animal sets, feelings, counting, colours/shapes, bigger talk board; all validate with 0 warnings; each reviewed by someone who works with young children |
 | **M5 Release** (Day 5) | `v0.5.0` | Signed APK from the GitHub Release installs on a clean phone and talks to the deployed API |
 
 ## Docker packaging
@@ -121,11 +122,34 @@ The machine has Python 3.12, Docker 29, Git, Java 26 and an Android SDK (platfor
 | Claude | Account: export, delete child, delete account | Deletion removes data server-side and locally |
 | You | Second-device test: log in on another device and see the same children and progress | – |
 
+## Content pack: more activities (after Day 4, before release)
+
+Added after the first on-phone test (2026-12-01): three sample activities aren't enough. The engine and media pipeline are built, so new activities are content files (JSON + Fluent Emoji pictures + generated voice), not new code. Each format follows an established approach, so we extend proven ideas rather than invent new ones:
+
+| Format | Established approach |
+|--------|----------------------|
+| Match | Match-to-sample picture matching (early learning, special education) |
+| Sequence | Visual schedules: picture routines, a standard support for autistic children |
+| Talk board | Picture-based AAC, as in PECS cards and AAC apps used by therapists |
+
+| Owner | Work | Done when |
+|-------|------|-----------|
+| Claude | **Daily routines** (sequence), at least 5: brushing teeth, getting dressed, mealtime, bedtime, using the toilet, putting on shoes | Each plays with "watch me first" and validates |
+| Claude | **Animals** (match): a farm set familiar in Kenya (cow, goat, chicken, sheep, donkey, camel, dog, cat) and a second wild set (rhino, crocodile, ostrich, buffalo, …) | Random animal selection per run so rounds vary |
+| Claude | **Feelings** (match): happy, sad, angry, scared, tired. Recognising emotions is a high-value skill for neurodivergent children | Uses face pictures; neutral wording, no "good/bad" feelings |
+| Claude | **Number Garden** (match): counting 1–5 ("find 3 apples") | Fills the empty world on the map |
+| Claude | **Colours and shapes, everyday objects** (match) | – |
+| Claude | **Bigger talk board**: tired, hurt, hug, outside, more, all done | Tiles still ≥96 dp on a 5" phone |
+| Claude | Rewards: a sticker per new activity; suggestions for offline play | Sticker book shows them |
+| You (+ reviewer) | Review wording, routine steps and pictures with someone who works with young or neurodivergent children | Changes applied before release |
+
+Content rules: plain short phrases, one idea per step, culturally familiar objects and places, no text needed to play, every clip and picture credited in `content/media/CREDITS.md`.
+
 ## Day 5 — Hardening and release build
 
 | Owner | Work | Done when |
 |-------|------|-----------|
-| You + Claude | Real-device pass: phone + tablet, portrait + landscape, every pref combination on 2 activities | Checklist below all ticked |
+| You + Claude | Real-device pass: phone + tablet, portrait, every pref combination on 2 activities | Checklist below all ticked |
 | Claude | Fix list from testing | – |
 | Claude | Release pipeline: image to GHCR, signed APK to a GitHub Release, deploy job to the VPS (Compose + Caddy HTTPS) | Tag `v0.5.0` deploys automatically and the health check passes |
 | Claude | README (setup, run, content authoring, release process) | APK from the Release installs on a clean phone |
@@ -136,14 +160,14 @@ The machine has Python 3.12, Docker 29, Git, Java 26 and an Android SDK (platfor
 - [ ] Parent can register (with consent), verify, log in
 - [ ] Create, edit and delete 2+ child profiles
 - [ ] Preferences visibly change presentation (instructions, sound, animation, choices, feedback, tap/drag)
-- [ ] All 8 activities + talk board playable
+- [ ] All activities (incl. the content pack) + talk board playable
 - [ ] Wrong answers follow the ladder: retry → hint → fewer choices → demonstration
 - [ ] Stars and stickers earned; sticker book shows them
 - [ ] Dashboard shows history, skills, support used, suggestions
 - [ ] Full session in airplane mode, then syncs correctly on reconnect
 - [ ] Re-sync creates no duplicates
 - [ ] Toddler can't exit to settings without the parental gate
-- [ ] Works on phone and tablet, portrait and landscape
+- [ ] Works on phone and tablet in portrait (landscape layouts are later work)
 - [ ] Account deletion removes server data
 
 ## Cut list (if we fall behind, cut in this order)
