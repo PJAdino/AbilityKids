@@ -64,10 +64,8 @@ void main() {
     await h.launch(tester);
     await tapKey(tester, 'place-animal_village');
     await tapKey(tester, 'activity-animal_find_01');
-    final items = (h.bundle.byId('animal_find_01')! as dynamic).items as List;
-    for (final item in items.take(4)) {
-      await tester.tap(find.byKey(ValueKey('option-${item.correct}')));
-      await settle(tester);
+    for (var i = 0; i < 4; i++) {
+      await tapCorrectOption(tester, h.bundle, 'animal_find_01');
     }
     await tapKey(tester, 'finish-home-button');
     await tapKey(tester, 'home-button');
@@ -85,10 +83,8 @@ void main() {
     await tapKey(tester, 'place-animal_village');
     await shot(tester, '27_animal_village');
     await tapKey(tester, 'activity-animal_find_01');
-    final items = (h.bundle.byId('animal_find_01')! as dynamic).items as List;
-    for (final item in items.take(3)) {
-      await tester.tap(find.byKey(ValueKey('option-${item.correct}')));
-      await settle(tester);
+    for (var i = 0; i < 3; i++) {
+      await tapCorrectOption(tester, h.bundle, 'animal_find_01');
     }
     await settle(tester);
     await shot(tester, '28_finish_new_sticker');

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "routine_get_dressed",
+  "version": 1,
+  "type": "sequence",
+  "environment": "daily_life_town",
+  "skill_area": "independence",
+  "title": "Getting dressed",
+  "icon": "images/routines/tshirt.png",
+  "instruction": {
+    "text": "Put the pictures in order",
+    "audio": "audio/en/put_in_order.wav"
+  },
+  "items": [
+    {
+      "id": "getting_dressed",
+      "steps": [
+        {
+          "id": "shirt",
+          "image": "images/routines/tshirt.png",
+          "label": "Put on your shirt",
+          "audio": "audio/en/put_on_your_shirt.wav"
+        },
+        {
+          "id": "shorts",
+          "image": "images/routines/shorts.png",
+          "label": "Put on your shorts",
+          "audio": "audio/en/put_on_your_shorts.wav"
+        },
+        {
+          "id": "socks",
+          "image": "images/routines/socks.png",
+          "label": "Put on your socks",
+          "audio": "audio/en/put_on_your_socks.wav"
+        },
+        {
+          "id": "shoes",
+          "image": "images/objects/shoe.png",
+          "label": "Put on your shoes",
+          "audio": "audio/en/put_on_your_shoes.wav"
+        }
+      ],
+      "core_steps": [
+        "shorts",
+        "socks",
+        "shoes"
+      ]
+    }
+  ],
+  "sticker_id": "sticker_tshirt",
+  "suggestion_id": "suggest_routine_dressing"
+}

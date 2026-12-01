@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "routine_brush_teeth",
+  "version": 1,
+  "type": "sequence",
+  "environment": "daily_life_town",
+  "skill_area": "independence",
+  "title": "Brushing teeth",
+  "icon": "images/routines/toothbrush.png",
+  "instruction": {
+    "text": "Put the pictures in order",
+    "audio": "audio/en/put_in_order.wav"
+  },
+  "items": [
+    {
+      "id": "brushing_teeth",
+      "steps": [
+        {
+          "id": "toothbrush",
+          "image": "images/routines/toothbrush.png",
+          "label": "Get your toothbrush",
+          "audio": "audio/en/get_your_toothbrush.wav"
+        },
+        {
+          "id": "brush",
+          "image": "images/routines/brushing.png",
+          "label": "Brush your teeth",
+          "audio": "audio/en/brush_your_teeth.wav"
+        },
+        {
+          "id": "rinse",
+          "image": "images/routines/rinse.png",
+          "label": "Rinse your mouth",
+          "audio": "audio/en/rinse_your_mouth.wav"
+        },
+        {
+          "id": "clean",
+          "image": "images/routines/clean.png",
+          "label": "All clean!",
+          "audio": "audio/en/all_clean.wav"
+        }
+      ],
+      "core_steps": [
+        "toothbrush",
+        "brush",
+        "clean"
+      ]
+    }
+  ],
+  "sticker_id": "sticker_toothbrush",
+  "suggestion_id": "suggest_routine_teeth"
+}

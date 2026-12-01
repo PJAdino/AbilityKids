@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "id": "counting_mangoes_01",
+  "version": 1,
+  "type": "match",
+  "environment": "number_garden",
+  "skill_area": "numeracy",
+  "title": "Count the mangoes",
+  "icon": "images/numbers/mango_3.png",
+  "instruction": {
+    "text": "Find the right number of mangoes",
+    "audio": "audio/en/find_the_right_number_of_mangoes.wav"
+  },
+  "items": [
+    {
+      "id": "n1",
+      "prompt": {
+        "text": "One",
+        "image": "images/numbers/mango_1.png",
+        "audio": "audio/en/one.wav"
+      },
+      "correct": "n1",
+      "options": [
+        {
+          "id": "n1",
+          "image": "images/numbers/mango_1.png",
+          "label": "1"
+        },
+        {
+          "id": "n2",
+          "image": "images/numbers/mango_2.png",
+          "label": "2"
+        },
+        {
+          "id": "n3",
+          "image": "images/numbers/mango_3.png",
+          "label": "3"
+        },
+        {
+          "id": "n4",
+          "image": "images/numbers/mango_4.png",
+          "label": "4"
+        }
+      ],
+      "hint": {
+        "text": "Count one mangoes",
+        "audio": "audio/en/count_one_mangoes.wav"
+      }
+    },
+    {
+      "id": "n2",
+      "prompt": {
+        "text": "Two",
+        "image": "images/numbers/mango_2.png",
+        "audio": "audio/en/two.wav"
+      },
+      "correct": "n2",
+      "options": [
+        {
+          "id": "n2",
+          "image": "images/numbers/mango_2.png",
+          "label": "2"
+        },
+        {
+          "id": "n3",
+          "image": "images/numbers/mango_3.png",
+          "label": "3"
+        },
+        {
+          "id": "n4",
+          "image": "images/numbers/mango_4.png",
+          "label": "4"
+        },
+        {
+          "id": "n5",
+          "image": "images/numbers/mango_5.png",
+          "label": "5"
+        }
+      ],
+      "hint": {
+        "text": "Count two mangoes",
+        "audio": "audio/en/count_two_mangoes.wav"
+      }
+    },
+    {
+      "id": "n3",
+      "prompt": {
+        "text": "Three",
+        "image": "images/numbers/mango_3.png",
+        "audio": "audio/en/three.wav"
+      },
+      "correct": "n3",
+      "options": [
+        {
+          "id": "n3",
+          "image": "images/numbers/mango_3.png",
+          "label": "3"
+        },
+        {
+          "id": "n4",
+          "image": "images/numbers/mango_4.png",
+          "label": "4"
+        },
+        {
+          "id": "n5",
+          "image": "images/numbers/mango_5.png",
+          "label": "5"
+        },
+        {
+          "id": "n1",
+          "image": "images/numbers/mango_1.png",
+          "label": "1"
+        }
+      ],
+      "hint": {
+        "text": "Count three mangoes",
+        "audio": "audio/en/count_three_mangoes.wav"
+      }
+    },
+    {
+      "id": "n4",
+      "prompt": {
+        "text": "Four",
+        "image": "images/numbers/mango_4.png",
+        "audio": "audio/en/four.wav"
+      },
+      "correct": "n4",
+      "options": [
+        {
+          "id": "n4",
+          "image": "images/numbers/mango_4.png",
+          "label": "4"
+        },
+        {
+          "id": "n5",
+          "image": "images/numbers/mango_5.png",
+          "label": "5"
+        },
+        {
+          "id": "n1",
+          "image": "images/numbers/mango_1.png",
+          "label": "1"
+        },
+        {
+          "id": "n2",
+          "image": "images/numbers/mango_2.png",
+          "label": "2"
+        }
+      ],
+      "hint": {
+        "text": "Count four mangoes",
+        "audio": "audio/en/count_four_mangoes.wav"
+      }
+    },
+    {
+      "id": "n5",
+      "prompt": {
+        "text": "Five",
+        "image": "images/numbers/mango_5.png",
+        "audio": "audio/en/five.wav"
+      },
+      "correct": "n5",
+      "options": [
+        {
+          "id": "n5",
+          "image": "images/numbers/mango_5.png",
+          "label": "5"
+        },
+        {
+          "id": "n1",
+          "image": "images/numbers/mango_1.png",
+          "label": "1"
+        },
+        {
+          "id": "n2",
+          "image": "images/numbers/mango_2.png",
+          "label": "2"
+        },
+        {
+          "id": "n3",
+          "image": "images/numbers/mango_3.png",
+          "label": "3"
+        }
+      ],
+      "hint": {
+        "text": "Count five mangoes",
+        "audio": "audio/en/count_five_mangoes.wav"
+      }
+    }
+  ],
+  "sticker_id": "sticker_mango",
+  "suggestion_id": "suggest_counting"
+}

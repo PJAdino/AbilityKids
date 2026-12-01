@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "id": "colours_01",
+  "version": 1,
+  "type": "match",
+  "environment": "number_garden",
+  "skill_area": "cognitive",
+  "title": "Colours",
+  "icon": "images/colours/rainbow.png",
+  "instruction": {
+    "text": "Find the colour",
+    "audio": "audio/en/find_the_colour.wav"
+  },
+  "items": [
+    {
+      "id": "red",
+      "prompt": {
+        "text": "Red",
+        "image": "images/colours/red.png",
+        "audio": "audio/en/red.wav"
+      },
+      "correct": "red",
+      "options": [
+        {
+          "id": "red",
+          "image": "images/colours/red.png",
+          "label": "Red"
+        },
+        {
+          "id": "blue",
+          "image": "images/colours/blue.png",
+          "label": "Blue"
+        },
+        {
+          "id": "yellow",
+          "image": "images/colours/yellow.png",
+          "label": "Yellow"
+        },
+        {
+          "id": "green",
+          "image": "images/colours/green.png",
+          "label": "Green"
+        }
+      ],
+      "hint": {
+        "text": "Look for red",
+        "audio": "audio/en/look_for_red.wav"
+      }
+    },
+    {
+      "id": "blue",
+      "prompt": {
+        "text": "Blue",
+        "image": "images/colours/blue.png",
+        "audio": "audio/en/blue.wav"
+      },
+      "correct": "blue",
+      "options": [
+        {
+          "id": "blue",
+          "image": "images/colours/blue.png",
+          "label": "Blue"
+        },
+        {
+          "id": "yellow",
+          "image": "images/colours/yellow.png",
+          "label": "Yellow"
+        },
+        {
+          "id": "green",
+          "image": "images/colours/green.png",
+          "label": "Green"
+        },
+        {
+          "id": "orange",
+          "image": "images/colours/orange.png",
+          "label": "Orange"
+        }
+      ],
+      "hint": {
+        "text": "Look for blue",
+        "audio": "audio/en/look_for_blue.wav"
+      }
+    },
+    {
+      "id": "yellow",
+      "prompt": {
+        "text": "Yellow",
+        "image": "images/colours/yellow.png",
+        "audio": "audio/en/yellow.wav"
+      },
+      "correct": "yellow",
+      "options": [
+        {
+          "id": "yellow",
+          "image": "images/colours/yellow.png",
+          "label": "Yellow"
+        },
+        {
+          "id": "green",
+          "image": "images/colours/green.png",
+          "label": "Green"
+        },
+        {
+          "id": "orange",
+          "image": "images/colours/orange.png",
+          "label": "Orange"
+        },
+        {
+          "id": "purple",
+          "image": "images/colours/purple.png",
+          "label": "Purple"
+        }
+      ],
+      "hint": {
+        "text": "Look for yellow",
+        "audio": "audio/en/look_for_yellow.wav"
+      }
+    },
+    {
+      "id": "green",
+      "prompt": {
+        "text": "Green",
+        "image": "images/colours/green.png",
+        "audio": "audio/en/green.wav"
+      },
+      "correct": "green",
+      "options": [
+        {
+          "id": "green",
+          "image": "images/colours/green.png",
+          "label": "Green"
+        },
+        {
+          "id": "orange",
+          "image": "images/colours/orange.png",
+          "label": "Orange"
+        },
+        {
+          "id": "purple",
+          "image": "images/colours/purple.png",
+          "label": "Purple"
+        },
+        {
+          "id": "red",
+          "image": "images/colours/red.png",
+          "label": "Red"
+        }
+      ],
+      "hint": {
+        "text": "Look for green",
+        "audio": "audio/en/look_for_green.wav"
+      }
+    },
+    {
+      "id": "orange",
+      "prompt": {
+        "text": "Orange",
+        "image": "images/colours/orange.png",
+        "audio": "audio/en/orange.wav"
+      },
+      "correct": "orange",
+      "options": [
+        {
+          "id": "orange",
+          "image": "images/colours/orange.png",
+          "label": "Orange"
+        },
+        {
+          "id": "purple",
+          "image": "images/colours/purple.png",
+          "label": "Purple"
+        },
+        {
+          "id": "red",
+          "image": "images/colours/red.png",
+          "label": "Red"
+        },
+        {
+          "id": "blue",
+          "image": "images/colours/blue.png",
+          "label": "Blue"
+        }
+      ],
+      "hint": {
+        "text": "Look for orange",
+        "audio": "audio/en/look_for_orange.wav"
+      }
+    },
+    {
+      "id": "purple",
+      "prompt": {
+        "text": "Purple",
+        "image": "images/colours/purple.png",
+        "audio": "audio/en/purple.wav"
+      },
+      "correct": "purple",
+      "options": [
+        {
+          "id": "purple",
+          "image": "images/colours/purple.png",
+          "label": "Purple"
+        },
+        {
+          "id": "red",
+          "image": "images/colours/red.png",
+          "label": "Red"
+        },
+        {
+          "id": "blue",
+          "image": "images/colours/blue.png",
+          "label": "Blue"
+        },
+        {
+          "id": "yellow",
+          "image": "images/colours/yellow.png",
+          "label": "Yellow"
+        }
+      ],
+      "hint": {
+        "text": "Look for purple",
+        "audio": "audio/en/look_for_purple.wav"
+      }
+    }
+  ],
+  "sticker_id": "sticker_rainbow",
+  "suggestion_id": "suggest_colours"
+}

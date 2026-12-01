@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "routine_mealtime",
+  "version": 1,
+  "type": "sequence",
+  "environment": "daily_life_town",
+  "skill_area": "independence",
+  "title": "Mealtime",
+  "icon": "images/routines/food.png",
+  "instruction": {
+    "text": "Put the pictures in order",
+    "audio": "audio/en/put_in_order.wav"
+  },
+  "items": [
+    {
+      "id": "mealtime",
+      "steps": [
+        {
+          "id": "wash",
+          "image": "images/routines/soap.png",
+          "label": "Wash your hands",
+          "audio": "audio/en/wash_your_hands.wav"
+        },
+        {
+          "id": "sit",
+          "image": "images/objects/chair.png",
+          "label": "Sit at the table",
+          "audio": "audio/en/sit_at_the_table.wav"
+        },
+        {
+          "id": "eat",
+          "image": "images/routines/food.png",
+          "label": "Eat your food",
+          "audio": "audio/en/eat_your_food.wav"
+        },
+        {
+          "id": "clear",
+          "image": "images/routines/plate.png",
+          "label": "Clear your plate",
+          "audio": "audio/en/clear_your_plate.wav"
+        }
+      ],
+      "core_steps": [
+        "wash",
+        "eat",
+        "clear"
+      ]
+    }
+  ],
+  "sticker_id": "sticker_food",
+  "suggestion_id": "suggest_routine_mealtime"
+}

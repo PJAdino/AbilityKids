@@ -9,10 +9,8 @@ Finder _options() =>
 
 /// Plays the match activity to the end by always tapping the right animal.
 Future<void> _playMatchToEnd(WidgetTester tester, Harness h, int rounds) async {
-  final items = (h.bundle.byId('animal_find_01')! as dynamic).items as List;
-  for (final item in items.take(rounds)) {
-    await tester.tap(find.byKey(ValueKey('option-${item.correct}')));
-    await settle(tester);
+  for (var i = 0; i < rounds; i++) {
+    await tapCorrectOption(tester, h.bundle, 'animal_find_01');
   }
 }
 

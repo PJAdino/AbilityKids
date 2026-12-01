@@ -5,7 +5,75 @@
     "sticker_on_first_completion": true
   },
   "stickers": [
-    { "id": "sticker_elephant", "label": "Elephant", "image": "images/stickers/elephant.png" },
-    { "id": "sticker_soap", "label": "Soap bubbles", "image": "images/stickers/soap.png" }
+    {
+      "id": "sticker_elephant",
+      "label": "Elephant",
+      "image": "images/stickers/elephant.png"
+    },
+    {
+      "id": "sticker_soap",
+      "label": "Soap bubbles",
+      "image": "images/stickers/soap.png"
+    },
+    {
+      "id": "sticker_cow",
+      "label": "Cow",
+      "image": "images/animals/cow.png"
+    },
+    {
+      "id": "sticker_rhino",
+      "label": "Rhino",
+      "image": "images/animals/rhino.png"
+    },
+    {
+      "id": "sticker_loved",
+      "label": "Big smile",
+      "image": "images/feelings/loved.png"
+    },
+    {
+      "id": "sticker_teddy",
+      "label": "Teddy bear",
+      "image": "images/objects/teddy.png"
+    },
+    {
+      "id": "sticker_mango",
+      "label": "Mango",
+      "image": "images/numbers/mango.png"
+    },
+    {
+      "id": "sticker_rainbow",
+      "label": "Rainbow",
+      "image": "images/colours/rainbow.png"
+    },
+    {
+      "id": "sticker_star",
+      "label": "Star",
+      "image": "images/shapes/star.png"
+    },
+    {
+      "id": "sticker_toothbrush",
+      "label": "Toothbrush",
+      "image": "images/routines/toothbrush.png"
+    },
+    {
+      "id": "sticker_tshirt",
+      "label": "T-shirt",
+      "image": "images/routines/tshirt.png"
+    },
+    {
+      "id": "sticker_food",
+      "label": "Yummy food",
+      "image": "images/routines/food.png"
+    },
+    {
+      "id": "sticker_sleep",
+      "label": "Sleepy",
+      "image": "images/routines/sleep.png"
+    },
+    {
+      "id": "sticker_paper",
+      "label": "Toilet roll",
+      "image": "images/routines/paper.png"
+    }
   ]
 }

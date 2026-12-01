@@ -5,6 +5,7 @@ import 'package:abilitykids/data/api/auth_api.dart';
 import 'package:abilitykids/data/auth/session.dart';
 import 'package:abilitykids/data/children_repository.dart';
 import 'package:abilitykids/data/content/content_repository.dart';
+import 'package:abilitykids/data/content/models.dart';
 import 'package:abilitykids/data/db/database.dart';
 import 'package:abilitykids/data/sync/sync_api.dart';
 import 'package:abilitykids/data/sync/sync_service.dart';
@@ -292,4 +293,19 @@ extension GateKeys on WidgetTester {
       await pump();
     }
   }
+}
+
+/// Taps the right answer in a match activity by reading the prompt card,
+/// the way a child would (items are picked at random each run).
+Future<void> tapCorrectOption(WidgetTester tester, ContentBundle bundle, String activityId, {int settleMs = 1600}) async {
+  final activity = bundle.byId(activityId)! as MatchActivity;
+  final prompt = find.byWidgetPredicate((w) => w.key is ValueKey && '${(w.key as ValueKey).value}'.startsWith('prompt-card-'));
+  for (final item in activity.items) {
+    if (find.descendant(of: prompt, matching: find.text(item.prompt.text)).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(ValueKey('option-${item.correct}')));
+      await settle(tester, settleMs);
+      return;
+    }
+  }
+  fail('No known prompt on screen for $activityId');
 }

@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "id": "objects_01",
+  "version": 1,
+  "type": "match",
+  "environment": "daily_life_town",
+  "skill_area": "communication",
+  "title": "Things at home",
+  "icon": "images/objects/cup.png",
+  "instruction": {
+    "text": "Can you find it?",
+    "audio": "audio/en/can_you_find_it.wav"
+  },
+  "items": [
+    {
+      "id": "cup",
+      "prompt": {
+        "text": "Cup",
+        "image": "images/objects/cup.png",
+        "audio": "audio/en/cup.wav"
+      },
+      "correct": "cup",
+      "options": [
+        {
+          "id": "cup",
+          "image": "images/objects/cup.png",
+          "label": "Cup"
+        },
+        {
+          "id": "spoon",
+          "image": "images/objects/spoon.png",
+          "label": "Spoon"
+        },
+        {
+          "id": "shoe",
+          "image": "images/objects/shoe.png",
+          "label": "Shoe"
+        },
+        {
+          "id": "book",
+          "image": "images/objects/book.png",
+          "label": "Book"
+        }
+      ],
+      "hint": {
+        "text": "Look at the cup",
+        "audio": "audio/en/look_at_the_cup.wav"
+      }
+    },
+    {
+      "id": "spoon",
+      "prompt": {
+        "text": "Spoon",
+        "image": "images/objects/spoon.png",
+        "audio": "audio/en/spoon.wav"
+      },
+      "correct": "spoon",
+      "options": [
+        {
+          "id": "spoon",
+          "image": "images/objects/spoon.png",
+          "label": "Spoon"
+        },
+        {
+          "id": "shoe",
+          "image": "images/objects/shoe.png",
+          "label": "Shoe"
+        },
+        {
+          "id": "book",
+          "image": "images/objects/book.png",
+          "label": "Book"
+        },
+        {
+          "id": "chair",
+          "image": "images/objects/chair.png",
+          "label": "Chair"
+        }
+      ],
+      "hint": {
+        "text": "Look at the spoon",
+        "audio": "audio/en/look_at_the_spoon.wav"
+      }
+    },
+    {
+      "id": "shoe",
+      "prompt": {
+        "text": "Shoe",
+        "image": "images/objects/shoe.png",
+        "audio": "audio/en/shoe.wav"
+      },
+      "correct": "shoe",
+      "options": [
+        {
+          "id": "shoe",
+          "image": "images/objects/shoe.png",
+          "label": "Shoe"
+        },
+        {
+          "id": "book",
+          "image": "images/objects/book.png",
+          "label": "Book"
+        },
+        {
+          "id": "chair",
+          "image": "images/objects/chair.png",
+          "label": "Chair"
+        },
+        {
+          "id": "bed",
+          "image": "images/objects/bed.png",
+          "label": "Bed"
+        }
+      ],
+      "hint": {
+        "text": "Look at the shoe",
+        "audio": "audio/en/look_at_the_shoe.wav"
+      }
+    },
+    {
+      "id": "book",
+      "prompt": {
+        "text": "Book",
+        "image": "images/objects/book.png",
+        "audio": "audio/en/book.wav"
+      },
+      "correct": "book",
+      "options": [
+        {
+          "id": "book",
+          "image": "images/objects/book.png",
+          "label": "Book"
+        },
+        {
+          "id": "chair",
+          "image": "images/objects/chair.png",
+          "label": "Chair"
+        },
+        {
+          "id": "bed",
+          "image": "images/objects/bed.png",
+          "label": "Bed"
+        },
+        {
+          "id": "teddy",
+          "image": "images/objects/teddy.png",
+          "label": "Teddy bear"
+        }
+      ],
+      "hint": {
+        "text": "Look at the book",
+        "audio": "audio/en/look_at_the_book.wav"
+      }
+    },
+    {
+      "id": "chair",
+      "prompt": {
+        "text": "Chair",
+        "image": "images/objects/chair.png",
+        "audio": "audio/en/chair.wav"
+      },
+      "correct": "chair",
+      "options": [
+        {
+          "id": "chair",
+          "image": "images/objects/chair.png",
+          "label": "Chair"
+        },
+        {
+          "id": "bed",
+          "image": "images/objects/bed.png",
+          "label": "Bed"
+        },
+        {
+          "id": "teddy",
+          "image": "images/objects/teddy.png",
+          "label": "Teddy bear"
+        },
+        {
+          "id": "umbrella",
+          "image": "images/objects/umbrella.png",
+          "label": "Umbrella"
+        }
+      ],
+      "hint": {
+        "text": "Look at the chair",
+        "audio": "audio/en/look_at_the_chair.wav"
+      }
+    },
+    {
+      "id": "bed",
+      "prompt": {
+        "text": "Bed",
+        "image": "images/objects/bed.png",
+        "audio": "audio/en/bed.wav"
+      },
+      "correct": "bed",
+      "options": [
+        {
+          "id": "bed",
+          "image": "images/objects/bed.png",
+          "label": "Bed"
+        },
+        {
+          "id": "teddy",
+          "image": "images/objects/teddy.png",
+          "label": "Teddy bear"
+        },
+        {
+          "id": "umbrella",
+          "image": "images/objects/umbrella.png",
+          "label": "Umbrella"
+        },
+        {
+          "id": "bucket",
+          "image": "images/objects/bucket.png",
+          "label": "Bucket"
+        }
+      ],
+      "hint": {
+        "text": "Look at the bed",
+        "audio": "audio/en/look_at_the_bed.wav"
+      }
+    },
+    {
+      "id": "teddy",
+      "prompt": {
+        "text": "Teddy bear",
+        "image": "images/objects/teddy.png",
+        "audio": "audio/en/teddy_bear.wav"
+      },
+      "correct": "teddy",
+      "options": [
+        {
+          "id": "teddy",
+          "image": "images/objects/teddy.png",
+          "label": "Teddy bear"
+        },
+        {
+          "id": "umbrella",
+          "image": "images/objects/umbrella.png",
+          "label": "Umbrella"
+        },
+        {
+          "id": "bucket",
+          "image": "images/objects/bucket.png",
+          "label": "Bucket"
+        },
+        {
+          "id": "cup",
+          "image": "images/objects/cup.png",
+          "label": "Cup"
+        }
+      ],
+      "hint": {
+        "text": "Look at the teddy bear",
+        "audio": "audio/en/look_at_the_teddy_bear.wav"
+      }
+    },
+    {
+      "id": "umbrella",
+      "prompt": {
+        "text": "Umbrella",
+        "image": "images/objects/umbrella.png",
+        "audio": "audio/en/umbrella.wav"
+      },
+      "correct": "umbrella",
+      "options": [
+        {
+          "id": "umbrella",
+          "image": "images/objects/umbrella.png",
+          "label": "Umbrella"
+        },
+        {
+          "id": "bucket",
+          "image": "images/objects/bucket.png",
+          "label": "Bucket"
+        },
+        {
+          "id": "cup",
+          "image": "images/objects/cup.png",
+          "label": "Cup"
+        },
+        {
+          "id": "spoon",
+          "image": "images/objects/spoon.png",
+          "label": "Spoon"
+        }
+      ],
+      "hint": {
+        "text": "Look at the umbrella",
+        "audio": "audio/en/look_at_the_umbrella.wav"
+      }
+    },
+    {
+      "id": "bucket",
+      "prompt": {
+        "text": "Bucket",
+        "image": "images/objects/bucket.png",
+        "audio": "audio/en/bucket.wav"
+      },
+      "correct": "bucket",
+      "options": [
+        {
+          "id": "bucket",
+          "image": "images/objects/bucket.png",
+          "label": "Bucket"
+        },
+        {
+          "id": "cup",
+          "image": "images/objects/cup.png",
+          "label": "Cup"
+        },
+        {
+          "id": "spoon",
+          "image": "images/objects/spoon.png",
+          "label": "Spoon"
+        },
+        {
+          "id": "shoe",
+          "image": "images/objects/shoe.png",
+          "label": "Shoe"
+        }
+      ],
+      "hint": {
+        "text": "Look at the bucket",
+        "audio": "audio/en/look_at_the_bucket.wav"
+      }
+    }
+  ],
+  "sticker_id": "sticker_teddy",
+  "suggestion_id": "suggest_objects"
+}

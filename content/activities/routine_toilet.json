@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "routine_toilet",
+  "version": 1,
+  "type": "sequence",
+  "environment": "daily_life_town",
+  "skill_area": "independence",
+  "title": "Using the toilet",
+  "icon": "images/talk/toilet.png",
+  "instruction": {
+    "text": "Put the pictures in order",
+    "audio": "audio/en/put_in_order.wav"
+  },
+  "items": [
+    {
+      "id": "using_the_toilet",
+      "steps": [
+        {
+          "id": "toilet",
+          "image": "images/talk/toilet.png",
+          "label": "Sit on the toilet",
+          "audio": "audio/en/sit_on_the_toilet.wav"
+        },
+        {
+          "id": "paper",
+          "image": "images/routines/paper.png",
+          "label": "Use the paper",
+          "audio": "audio/en/use_the_paper.wav"
+        },
+        {
+          "id": "wash",
+          "image": "images/routines/soap.png",
+          "label": "Wash your hands",
+          "audio": "audio/en/wash_your_hands.wav"
+        },
+        {
+          "id": "dry",
+          "image": "images/routines/dry.png",
+          "label": "Dry your hands",
+          "audio": "audio/en/dry_your_hands.wav"
+        }
+      ],
+      "core_steps": [
+        "toilet",
+        "wash",
+        "dry"
+      ]
+    }
+  ],
+  "sticker_id": "sticker_paper",
+  "suggestion_id": "suggest_routine_toilet"
+}
