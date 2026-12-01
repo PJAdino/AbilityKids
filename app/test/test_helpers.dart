@@ -96,6 +96,9 @@ class FakeSyncServer implements SyncApi {
   final attempts = <String, Map<String, dynamic>>{};
   bool accountDeleted = false;
 
+  /// Activities this server knows (null = all). Others are rejected as unknown.
+  Set<String>? knownActivities;
+
   // Same rule as the server: ties go to the incoming write.
   static bool _newer(Map<String, dynamic> incoming, Map<String, dynamic>? existing) =>
       existing == null ||
@@ -129,7 +132,12 @@ class FakeSyncServer implements SyncApi {
       sessions.putIfAbsent(s['id'] as String, () => {...s, '_seq': ++seq});
       accepted['sessions']!.add(s['id'] as String);
     }
+    final rejected = <Map<String, dynamic>>[];
     for (final a in list('attempts')) {
+      if (knownActivities != null && !knownActivities!.contains(a['activity_id'])) {
+        rejected.add({'entity': 'attempt', 'id': a['id'], 'reason': 'unknown_activity'});
+        continue;
+      }
       attempts.putIfAbsent(a['id'] as String, () => {...a, '_seq': ++seq});
       accepted['attempts']!.add(a['id'] as String);
     }
@@ -141,7 +149,7 @@ class FakeSyncServer implements SyncApi {
     return {
       'cursor': seq,
       'accepted': accepted,
-      'rejected': <Map<String, dynamic>>[],
+      'rejected': rejected,
       'pull': {
         'children': since(children, 'id', 'children'),
         'preferences': since(prefs, 'child_id', 'preferences'),

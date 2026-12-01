@@ -141,6 +141,20 @@ void main() {
     expect(a.session.needsLogin, isTrue);
   });
 
+  test('play of an activity the server does not know yet is kept and sent later', () async {
+    final id = await a.children.create(nickname: 'Ami', ageRange: '3-4', avatarId: 'lion');
+    await play(a, id);
+    server.knownActivities = {'routine_wash_hands'}; // an older server
+    expect(await a.sync.syncNow(), isTrue);
+    expect(server.attempts, isEmpty);
+    expect((await a.attempts()).single.dirty, isTrue, reason: 'kept for later');
+
+    server.knownActivities = null; // server updated
+    await a.sync.syncNow();
+    expect(server.attempts, hasLength(1));
+    expect((await a.attempts()).single.dirty, isFalse);
+  });
+
   group('dashboard numbers (design §7)', () {
     AttemptRow row(String activity, String outcome, String assistance, DateTime at) => AttemptRow(
           id: '$activity-$at',

@@ -24,6 +24,9 @@ class SyncService extends ChangeNotifier {
   final DateTime Function() _clock;
 
   static const batch = 200;
+
+  /// Rejection reasons that clear up once the server is updated.
+  static const retryLater = {'unknown_activity', 'unknown_version'};
   static const maxRounds = 20;
 
   Timer? _timer;
@@ -155,13 +158,15 @@ class SyncService extends ChangeNotifier {
       final accepted = res['accepted'] as Map<String, dynamic>;
       final rejected = (res['rejected'] as List).cast<Map<String, dynamic>>();
       for (final r in rejected) {
-        // Not retried: the server will never accept it. Reason only, no child content.
+        // Reason only, no child content.
         debugPrint('sync rejected ${r['entity']}: ${r['reason']}');
       }
+      // Rejected for good → not retried. But "unknown activity/version" means the
+      // app has newer content than the server: keep it and retry later.
       Set<String> ids(String key, String entity) => {
             ...(accepted[key] as List).cast<String>(),
             for (final r in rejected)
-              if (r['entity'] == entity) r['id'] as String,
+              if (r['entity'] == entity && !retryLater.contains(r['reason'])) r['id'] as String,
           };
 
       // Clear "dirty" only if the row hasn't changed again since it was sent.
