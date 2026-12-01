@@ -29,6 +29,9 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
+        // Plain HTTP is allowed only for development builds talking to a local API.
+        // Production builds pass -PprodBuild=true (release pipeline) and require HTTPS.
+        manifestPlaceholders["usesCleartextTraffic"] = (!project.hasProperty("prodBuild")).toString()
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)

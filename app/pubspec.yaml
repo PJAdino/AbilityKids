@@ -81,6 +81,7 @@ flutter:
   # rewrites the generated block. Don't edit between the markers by hand.
   assets:
     - assets/ui/
+    - assets/avatars/
     - assets/sfx/
     # BEGIN generated content assets (tools/sync_content.py)
     - assets/content/

@@ -14,12 +14,15 @@ import '../../shared/effects.dart';
 import '../../shared/guide.dart';
 import '../../shared/scene_background.dart';
 import '../../shared/squishy.dart';
+import '../child/child_screens.dart';
 import 'engine/presentation.dart';
 
 /// Choice board (docs/01 §6.4): tap a picture and it grows and speaks its phrase.
 /// No right answer, no score, nothing recorded (design D4).
 class TalkBoardScreen extends ConsumerStatefulWidget {
-  const TalkBoardScreen({super.key, required this.activity, required this.config, required this.bundle});
+  const TalkBoardScreen({super.key, required this.childId, required this.activity, required this.config, required this.bundle});
+
+  final String childId;
 
   final ChoiceBoardActivity activity;
   final PresentationConfig config;
@@ -68,7 +71,7 @@ class _TalkBoardScreenState extends ConsumerState<TalkBoardScreen> {
 
   void _home() {
     _audio.sfx(Sfx.tap, volume: widget.config.soundVolume);
-    context.go('/');
+    context.go(ChildRoutes.world(widget.childId));
   }
 
   @override
