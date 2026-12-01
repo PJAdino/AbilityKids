@@ -94,6 +94,27 @@ void main() {
     await shot(tester, '29_sticker_book');
   }, skip: !_enabled);
 
+  testWidgets('content pack', (tester) async {
+    final h = await Harness.create(tester);
+    await h.addChild('Ami', prefs: const ChildPrefs(difficulty: Difficulty.advanced));
+    await h.launch(tester);
+    await shot(tester, '40_world');
+    await tapKey(tester, 'place-daily_life_town');
+    await shot(tester, '41_daily_life_town');
+    await tapKey(tester, 'activity-feelings_01');
+    await shot(tester, '42_feelings');
+    await tapKey(tester, 'home-button');
+    await tapKey(tester, 'home-button');
+    await tapKey(tester, 'place-number_garden');
+    await shot(tester, '43_number_garden');
+    await tapKey(tester, 'activity-counting_mangoes_01');
+    await shot(tester, '44_counting');
+    await tapKey(tester, 'home-button');
+    await tapKey(tester, 'home-button');
+    await tapKey(tester, 'place-talk');
+    await shot(tester, '45_talk_board');
+  }, skip: !_enabled);
+
   testWidgets('break screen', (tester) async {
     final h = await Harness.create(tester);
     await h.addChild('Ami');
