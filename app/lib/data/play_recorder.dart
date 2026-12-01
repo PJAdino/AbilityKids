@@ -16,18 +16,6 @@ class PlayRecorder {
 
   String? _sessionId;
 
-  /// M2 only: a stand-in child until profiles arrive in M3. Fixed id so
-  /// restarts reuse it. M3 removes it (and its rows) when real profiles exist.
-  static const testChildId = '00000000-0000-4000-8000-00000000c0de';
-
-  Future<void> ensureTestChild() async {
-    final now = _clock();
-    await _db.into(_db.children).insert(
-          ChildrenCompanion.insert(id: testChildId, nickname: 'Test child', ageRange: '3-4', avatarId: 'elephant', updatedAt: now),
-          mode: InsertMode.insertOrIgnore,
-        );
-  }
-
   /// Saves a finished run. Returns the attempt id.
   Future<String> record(ActivityRun run, {required String childId}) async {
     final r = run.result;
@@ -60,13 +48,7 @@ class PlayRecorder {
     return attemptId;
   }
 
-  /// Newest first, for the test menu.
-  Stream<List<AttemptRow>> watchRecent({int limit = 6}) => (_db.select(_db.attempts)
-        ..orderBy([(a) => OrderingTerm.desc(a.endedAt)])
-        ..limit(limit))
-      .watch();
 }
 
 final playRecorderProvider = Provider<PlayRecorder>((ref) => PlayRecorder(ref.watch(databaseProvider)));
 
-final recentAttemptsProvider = StreamProvider<List<AttemptRow>>((ref) => ref.watch(playRecorderProvider).watchRecent());

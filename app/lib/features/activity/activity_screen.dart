@@ -7,14 +7,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/audio.dart';
 import '../../core/theme.dart';
 import '../../data/content/content_repository.dart';
+import '../../data/children_repository.dart';
 import '../../data/content/models.dart';
 import '../../data/play_recorder.dart';
+import '../../shared/ak_image.dart';
 import '../../shared/effects.dart';
 import '../../shared/guide.dart';
 import '../../shared/motion.dart';
 import '../../shared/scene_background.dart';
 import '../../shared/squishy.dart';
-import '../playground/playground_prefs.dart';
+import '../child/child_screens.dart';
+import '../child/play_time.dart';
 import 'engine/activity_run.dart';
 import 'engine/ladder.dart';
 import 'engine/presentation.dart';
@@ -25,34 +28,36 @@ import 'talk_board_view.dart';
 /// Plays one activity. Match and sequence run through [ActivityRun] (scored,
 /// with the help ladder); the talk board is free play (not scored, not recorded).
 class ActivityScreen extends ConsumerWidget {
-  const ActivityScreen({super.key, required this.activityId});
+  const ActivityScreen({super.key, required this.childId, required this.activityId});
 
+  final String childId;
   final String activityId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bundle = ref.watch(contentProvider).value;
     final activity = bundle?.byId(activityId);
-    if (bundle == null || activity == null) {
+    // The child's own settings (from their profile), read once per activity.
+    final prefs = ref.watch(prefsProvider(childId)).value;
+    if (bundle == null || activity == null || prefs == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final config = PresentationConfig.from(
-      ref.read(playgroundPrefsProvider),
-      systemReduceMotion: MediaQuery.disableAnimationsOf(context),
-    );
+    final config = PresentationConfig.from(prefs, systemReduceMotion: MediaQuery.disableAnimationsOf(context));
     return MotionScope(
       level: config.motion,
       child: switch (activity) {
-        ChoiceBoardActivity() => TalkBoardScreen(activity: activity, config: config, bundle: bundle),
-        _ => _ScoredActivity(activity: activity, config: config, bundle: bundle),
+        ChoiceBoardActivity() =>
+          TalkBoardScreen(childId: childId, activity: activity, config: config, bundle: bundle),
+        _ => _ScoredActivity(childId: childId, activity: activity, config: config, bundle: bundle),
       },
     );
   }
 }
 
 class _ScoredActivity extends ConsumerStatefulWidget {
-  const _ScoredActivity({required this.activity, required this.config, required this.bundle});
+  const _ScoredActivity({required this.childId, required this.activity, required this.config, required this.bundle});
 
+  final String childId;
   final ActivityDef activity;
   final PresentationConfig config;
   final ContentBundle bundle;
@@ -66,6 +71,12 @@ class _ScoredActivityState extends ConsumerState<_ScoredActivity> {
   // Read up front: `ref` can't be used in dispose(), where an early exit is saved.
   late final AppAudio _audio;
   late final PlayRecorder _recorder;
+  late final RewardsRepository _rewards;
+  late final PlayTimeTracker _playTime;
+
+  /// Set when this run earned the activity's sticker for the first time.
+  Sticker? _newSticker;
+  bool _counted = false;
 
   /// What Tembo is saying right now.
   String _line = '';
@@ -87,12 +98,16 @@ class _ScoredActivityState extends ConsumerState<_ScoredActivity> {
     super.initState();
     _audio = ref.read(audioProvider);
     _recorder = ref.read(playRecorderProvider);
+    _rewards = ref.read(rewardsRepositoryProvider);
+    _playTime = ref.read(playTimeProvider.notifier);
     _start();
   }
 
   void _start() {
     _run = ActivityRun(widget.activity, _cfg)..addListener(_onRunChanged);
     _saved = false;
+    _counted = false;
+    _newSticker = null;
     _shakes.clear();
     _line = widget.activity.instruction?.text ?? widget.activity.title;
     _demoStep = null;
@@ -249,21 +264,38 @@ class _ScoredActivityState extends ConsumerState<_ScoredActivity> {
   Future<void> _save() async {
     if (_saved) return;
     _saved = true;
+    _countPlay(deferred: true);
     try {
-      await _recorder.ensureTestChild();
-      await _recorder.record(_run, childId: PlayRecorder.testChildId);
+      final sticker = widget.activity.stickerId;
+      final firstTime = _run.phase == RunPhase.complete &&
+          sticker != null &&
+          !await _rewards.hasCompleted(widget.childId, widget.activity.id);
+      await _recorder.record(_run, childId: widget.childId);
+      if (firstTime && mounted) setState(() => _newSticker = widget.bundle.stickers[sticker]);
     } catch (e) {
       debugPrint('Could not save attempt: $e');
     }
   }
 
+  /// Counts this run towards the "time for a break" stopping point, once.
+  /// Deferred when it may run while the screen is torn down (providers can't
+  /// change then); immediate from a tap, so the break check below sees it.
+  void _countPlay({bool deferred = false}) {
+    if (_counted) return;
+    _counted = true;
+    deferred ? Future.microtask(_playTime.activityPlayed) : _playTime.activityPlayed();
+  }
+
   void _home() {
     _sfx(Sfx.tap);
+    _countPlay();
     if (!_run.finished) {
       _run.abandon();
       _save();
     }
-    context.go('/');
+    context.go(_playTime.shouldStop
+        ? ChildRoutes.rest(widget.childId)
+        : ChildRoutes.env(widget.childId, widget.activity.environment));
   }
 
   void _again() {
@@ -318,7 +350,7 @@ class _ScoredActivityState extends ConsumerState<_ScoredActivity> {
                 ),
               ),
               if (_confetti > 0) Positioned.fill(child: Confetti(key: ValueKey(_confetti))),
-              if (complete) Positioned.fill(child: _FinishPanel(onAgain: _again, onHome: _home)),
+              if (complete) Positioned.fill(child: _FinishPanel(onAgain: _again, onHome: _home, sticker: _newSticker)),
             ],
           ),
         ),
@@ -387,10 +419,13 @@ class _TopBar extends StatelessWidget {
 
 /// End of the activity: a big star, then "again" or "home". Pictures, not words.
 class _FinishPanel extends StatelessWidget {
-  const _FinishPanel({required this.onAgain, required this.onHome});
+  const _FinishPanel({required this.onAgain, required this.onHome, this.sticker});
 
   final VoidCallback onAgain;
   final VoidCallback onHome;
+
+  /// A sticker earned for the first time in this run, shown with a pop.
+  final Sticker? sticker;
 
   @override
   Widget build(BuildContext context) {
@@ -411,6 +446,20 @@ class _FinishPanel extends StatelessWidget {
               children: [
                 Image.asset('assets/ui/glowing_star.png', width: 150, height: 150),
                 Text('All done!', style: Theme.of(context).textTheme.displaySmall),
+                if (sticker != null) ...[
+                  const SizedBox(height: 8),
+                  PopIn(
+                    key: const ValueKey('new-sticker'),
+                    delay: const Duration(milliseconds: 400),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AkImage(sticker!.image, label: sticker!.label, size: 88),
+                        Text('New sticker!', textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
+                      ],
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 20),
                 Row(
                   mainAxisSize: MainAxisSize.min,
