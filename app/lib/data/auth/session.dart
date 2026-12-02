@@ -45,6 +45,7 @@ class Session extends ChangeNotifier {
   static const _kParent = 'parent_id';
   static const _kEmail = 'parent_email';
   static const _kDevice = 'device_id';
+  static const _kTestMode = 'test_mode';
 
   String? _parentId;
   String? _email;
@@ -59,14 +60,30 @@ class Session extends ChangeNotifier {
   bool needsLogin = false;
 
   bool get signedIn => _parentId != null;
+
+  /// "Try without an account": play and profiles work as usual, but only on
+  /// this phone (nothing is backed up). Signing up or logging in later ends it,
+  /// and everything made in test mode is then backed up to that account.
+  bool get testMode => _testMode && !signedIn;
+  bool _testMode = false;
+
+  /// Can use the app (child mode and grown-ups area).
+  bool get canPlay => signedIn || testMode;
   String? get email => _email;
   String? get pendingEmail => _pending?.email;
 
   Future<void> load() async {
     _parentId = await _store.read(_kParent);
     _email = await _store.read(_kEmail);
+    _testMode = await _store.read(_kTestMode) == '1';
     deviceId = await _store.read(_kDevice) ?? const Uuid().v4();
     await _store.write(_kDevice, deviceId);
+  }
+
+  Future<void> startTestMode() async {
+    await _store.write(_kTestMode, '1');
+    _testMode = true;
+    notifyListeners();
   }
 
   Future<void> register(String email, String password) async {
@@ -94,6 +111,8 @@ class Session extends ChangeNotifier {
     await _saveTokens(t);
     await _store.write(_kParent, t.parentId);
     await _store.write(_kEmail, t.email);
+    await _store.write(_kTestMode, null);
+    _testMode = false;
     _parentId = t.parentId;
     _email = t.email;
     _pending = null;
@@ -139,9 +158,10 @@ class Session extends ChangeNotifier {
 
   /// Forget everything on this device without calling the server (the account is already gone).
   Future<void> clearLocal() async {
-    for (final k in [_kAccess, _kRefresh, _kParent, _kEmail]) {
+    for (final k in [_kAccess, _kRefresh, _kParent, _kEmail, _kTestMode]) {
       await _store.write(k, null);
     }
+    _testMode = false;
     _parentId = null;
     _email = null;
     needsLogin = false;

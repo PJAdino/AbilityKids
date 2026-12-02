@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "routine_bedtime",
+  "version": 1,
+  "type": "sequence",
+  "environment": "daily_life_town",
+  "skill_area": "independence",
+  "title": "Bedtime",
+  "icon": "images/routines/sleep.png",
+  "instruction": {
+    "text": "Put the pictures in order",
+    "audio": "audio/en/put_in_order.wav"
+  },
+  "items": [
+    {
+      "id": "bedtime",
+      "steps": [
+        {
+          "id": "teeth",
+          "image": "images/routines/toothbrush.png",
+          "label": "Brush your teeth",
+          "audio": "audio/en/brush_your_teeth.wav"
+        },
+        {
+          "id": "story",
+          "image": "images/routines/story.png",
+          "label": "Read a story",
+          "audio": "audio/en/read_a_story.wav"
+        },
+        {
+          "id": "hug",
+          "image": "images/routines/hug.png",
+          "label": "Hug goodnight",
+          "audio": "audio/en/hug_goodnight.wav"
+        },
+        {
+          "id": "sleep",
+          "image": "images/routines/sleep.png",
+          "label": "Go to sleep",
+          "audio": "audio/en/go_to_sleep.wav"
+        }
+      ],
+      "core_steps": [
+        "teeth",
+        "story",
+        "sleep"
+      ]
+    }
+  ],
+  "sticker_id": "sticker_sleep",
+  "suggestion_id": "suggest_routine_bedtime"
+}

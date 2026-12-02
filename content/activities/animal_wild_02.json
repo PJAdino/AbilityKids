@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "id": "animal_wild_02",
+  "version": 1,
+  "type": "match",
+  "environment": "animal_village",
+  "skill_area": "communication",
+  "title": "More wild animals",
+  "icon": "images/animals/rhino.png",
+  "instruction": {
+    "text": "Find the animal",
+    "audio": "audio/en/find_the_animal.wav"
+  },
+  "items": [
+    {
+      "id": "rhino",
+      "prompt": {
+        "text": "Rhino",
+        "image": "images/animals/rhino.png",
+        "audio": "audio/en/rhino.wav"
+      },
+      "correct": "rhino",
+      "options": [
+        {
+          "id": "rhino",
+          "image": "images/animals/rhino.png",
+          "label": "Rhino"
+        },
+        {
+          "id": "crocodile",
+          "image": "images/animals/crocodile.png",
+          "label": "Crocodile"
+        },
+        {
+          "id": "buffalo",
+          "image": "images/animals/buffalo.png",
+          "label": "Buffalo"
+        },
+        {
+          "id": "leopard",
+          "image": "images/animals/leopard.png",
+          "label": "Leopard"
+        }
+      ],
+      "hint": {
+        "text": "Look at the rhino",
+        "audio": "audio/en/look_at_the_rhino.wav"
+      }
+    },
+    {
+      "id": "crocodile",
+      "prompt": {
+        "text": "Crocodile",
+        "image": "images/animals/crocodile.png",
+        "audio": "audio/en/crocodile.wav"
+      },
+      "correct": "crocodile",
+      "options": [
+        {
+          "id": "crocodile",
+          "image": "images/animals/crocodile.png",
+          "label": "Crocodile"
+        },
+        {
+          "id": "buffalo",
+          "image": "images/animals/buffalo.png",
+          "label": "Buffalo"
+        },
+        {
+          "id": "leopard",
+          "image": "images/animals/leopard.png",
+          "label": "Leopard"
+        },
+        {
+          "id": "gorilla",
+          "image": "images/animals/gorilla.png",
+          "label": "Gorilla"
+        }
+      ],
+      "hint": {
+        "text": "Look at the crocodile",
+        "audio": "audio/en/look_at_the_crocodile.wav"
+      }
+    },
+    {
+      "id": "buffalo",
+      "prompt": {
+        "text": "Buffalo",
+        "image": "images/animals/buffalo.png",
+        "audio": "audio/en/buffalo.wav"
+      },
+      "correct": "buffalo",
+      "options": [
+        {
+          "id": "buffalo",
+          "image": "images/animals/buffalo.png",
+          "label": "Buffalo"
+        },
+        {
+          "id": "leopard",
+          "image": "images/animals/leopard.png",
+          "label": "Leopard"
+        },
+        {
+          "id": "gorilla",
+          "image": "images/animals/gorilla.png",
+          "label": "Gorilla"
+        },
+        {
+          "id": "flamingo",
+          "image": "images/animals/flamingo.png",
+          "label": "Flamingo"
+        }
+      ],
+      "hint": {
+        "text": "Look at the buffalo",
+        "audio": "audio/en/look_at_the_buffalo.wav"
+      }
+    },
+    {
+      "id": "leopard",
+      "prompt": {
+        "text": "Leopard",
+        "image": "images/animals/leopard.png",
+        "audio": "audio/en/leopard.wav"
+      },
+      "correct": "leopard",
+      "options": [
+        {
+          "id": "leopard",
+          "image": "images/animals/leopard.png",
+          "label": "Leopard"
+        },
+        {
+          "id": "gorilla",
+          "image": "images/animals/gorilla.png",
+          "label": "Gorilla"
+        },
+        {
+          "id": "flamingo",
+          "image": "images/animals/flamingo.png",
+          "label": "Flamingo"
+        },
+        {
+          "id": "rhino",
+          "image": "images/animals/rhino.png",
+          "label": "Rhino"
+        }
+      ],
+      "hint": {
+        "text": "Look at the leopard",
+        "audio": "audio/en/look_at_the_leopard.wav"
+      }
+    },
+    {
+      "id": "gorilla",
+      "prompt": {
+        "text": "Gorilla",
+        "image": "images/animals/gorilla.png",
+        "audio": "audio/en/gorilla.wav"
+      },
+      "correct": "gorilla",
+      "options": [
+        {
+          "id": "gorilla",
+          "image": "images/animals/gorilla.png",
+          "label": "Gorilla"
+        },
+        {
+          "id": "flamingo",
+          "image": "images/animals/flamingo.png",
+          "label": "Flamingo"
+        },
+        {
+          "id": "rhino",
+          "image": "images/animals/rhino.png",
+          "label": "Rhino"
+        },
+        {
+          "id": "crocodile",
+          "image": "images/animals/crocodile.png",
+          "label": "Crocodile"
+        }
+      ],
+      "hint": {
+        "text": "Look at the gorilla",
+        "audio": "audio/en/look_at_the_gorilla.wav"
+      }
+    },
+    {
+      "id": "flamingo",
+      "prompt": {
+        "text": "Flamingo",
+        "image": "images/animals/flamingo.png",
+        "audio": "audio/en/flamingo.wav"
+      },
+      "correct": "flamingo",
+      "options": [
+        {
+          "id": "flamingo",
+          "image": "images/animals/flamingo.png",
+          "label": "Flamingo"
+        },
+        {
+          "id": "rhino",
+          "image": "images/animals/rhino.png",
+          "label": "Rhino"
+        },
+        {
+          "id": "crocodile",
+          "image": "images/animals/crocodile.png",
+          "label": "Crocodile"
+        },
+        {
+          "id": "buffalo",
+          "image": "images/animals/buffalo.png",
+          "label": "Buffalo"
+        }
+      ],
+      "hint": {
+        "text": "Look at the flamingo",
+        "audio": "audio/en/look_at_the_flamingo.wav"
+      }
+    }
+  ],
+  "sticker_id": "sticker_rhino",
+  "suggestion_id": "suggest_wild_animals"
+}

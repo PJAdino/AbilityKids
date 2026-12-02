@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "id": "shapes_01",
+  "version": 1,
+  "type": "match",
+  "environment": "number_garden",
+  "skill_area": "cognitive",
+  "title": "Shapes",
+  "icon": "images/shapes/circle.png",
+  "instruction": {
+    "text": "Find the shape",
+    "audio": "audio/en/find_the_shape.wav"
+  },
+  "items": [
+    {
+      "id": "circle",
+      "prompt": {
+        "text": "Circle",
+        "image": "images/shapes/circle.png",
+        "audio": "audio/en/circle.wav"
+      },
+      "correct": "circle",
+      "options": [
+        {
+          "id": "circle",
+          "image": "images/shapes/circle.png",
+          "label": "Circle"
+        },
+        {
+          "id": "square",
+          "image": "images/shapes/square.png",
+          "label": "Square"
+        },
+        {
+          "id": "triangle",
+          "image": "images/shapes/triangle.png",
+          "label": "Triangle"
+        },
+        {
+          "id": "star",
+          "image": "images/shapes/star.png",
+          "label": "Star"
+        }
+      ],
+      "hint": {
+        "text": "Look for the circle",
+        "audio": "audio/en/look_for_the_circle.wav"
+      }
+    },
+    {
+      "id": "square",
+      "prompt": {
+        "text": "Square",
+        "image": "images/shapes/square.png",
+        "audio": "audio/en/square.wav"
+      },
+      "correct": "square",
+      "options": [
+        {
+          "id": "square",
+          "image": "images/shapes/square.png",
+          "label": "Square"
+        },
+        {
+          "id": "triangle",
+          "image": "images/shapes/triangle.png",
+          "label": "Triangle"
+        },
+        {
+          "id": "star",
+          "image": "images/shapes/star.png",
+          "label": "Star"
+        },
+        {
+          "id": "heart",
+          "image": "images/shapes/heart.png",
+          "label": "Heart"
+        }
+      ],
+      "hint": {
+        "text": "Look for the square",
+        "audio": "audio/en/look_for_the_square.wav"
+      }
+    },
+    {
+      "id": "triangle",
+      "prompt": {
+        "text": "Triangle",
+        "image": "images/shapes/triangle.png",
+        "audio": "audio/en/triangle.wav"
+      },
+      "correct": "triangle",
+      "options": [
+        {
+          "id": "triangle",
+          "image": "images/shapes/triangle.png",
+          "label": "Triangle"
+        },
+        {
+          "id": "star",
+          "image": "images/shapes/star.png",
+          "label": "Star"
+        },
+        {
+          "id": "heart",
+          "image": "images/shapes/heart.png",
+          "label": "Heart"
+        },
+        {
+          "id": "diamond",
+          "image": "images/shapes/diamond.png",
+          "label": "Diamond"
+        }
+      ],
+      "hint": {
+        "text": "Look for the triangle",
+        "audio": "audio/en/look_for_the_triangle.wav"
+      }
+    },
+    {
+      "id": "star",
+      "prompt": {
+        "text": "Star",
+        "image": "images/shapes/star.png",
+        "audio": "audio/en/star.wav"
+      },
+      "correct": "star",
+      "options": [
+        {
+          "id": "star",
+          "image": "images/shapes/star.png",
+          "label": "Star"
+        },
+        {
+          "id": "heart",
+          "image": "images/shapes/heart.png",
+          "label": "Heart"
+        },
+        {
+          "id": "diamond",
+          "image": "images/shapes/diamond.png",
+          "label": "Diamond"
+        },
+        {
+          "id": "circle",
+          "image": "images/shapes/circle.png",
+          "label": "Circle"
+        }
+      ],
+      "hint": {
+        "text": "Look for the star",
+        "audio": "audio/en/look_for_the_star.wav"
+      }
+    },
+    {
+      "id": "heart",
+      "prompt": {
+        "text": "Heart",
+        "image": "images/shapes/heart.png",
+        "audio": "audio/en/heart.wav"
+      },
+      "correct": "heart",
+      "options": [
+        {
+          "id": "heart",
+          "image": "images/shapes/heart.png",
+          "label": "Heart"
+        },
+        {
+          "id": "diamond",
+          "image": "images/shapes/diamond.png",
+          "label": "Diamond"
+        },
+        {
+          "id": "circle",
+          "image": "images/shapes/circle.png",
+          "label": "Circle"
+        },
+        {
+          "id": "square",
+          "image": "images/shapes/square.png",
+          "label": "Square"
+        }
+      ],
+      "hint": {
+        "text": "Look for the heart",
+        "audio": "audio/en/look_for_the_heart.wav"
+      }
+    },
+    {
+      "id": "diamond",
+      "prompt": {
+        "text": "Diamond",
+        "image": "images/shapes/diamond.png",
+        "audio": "audio/en/diamond.wav"
+      },
+      "correct": "diamond",
+      "options": [
+        {
+          "id": "diamond",
+          "image": "images/shapes/diamond.png",
+          "label": "Diamond"
+        },
+        {
+          "id": "circle",
+          "image": "images/shapes/circle.png",
+          "label": "Circle"
+        },
+        {
+          "id": "square",
+          "image": "images/shapes/square.png",
+          "label": "Square"
+        },
+        {
+          "id": "triangle",
+          "image": "images/shapes/triangle.png",
+          "label": "Triangle"
+        }
+      ],
+      "hint": {
+        "text": "Look for the diamond",
+        "audio": "audio/en/look_for_the_diamond.wav"
+      }
+    }
+  ],
+  "sticker_id": "sticker_star",
+  "suggestion_id": "suggest_shapes"
+}

@@ -89,7 +89,12 @@ flutter:
     - assets/content/media/audio/en/
     - assets/content/media/audio/en/ui/
     - assets/content/media/images/animals/
+    - assets/content/media/images/colours/
+    - assets/content/media/images/feelings/
+    - assets/content/media/images/numbers/
+    - assets/content/media/images/objects/
     - assets/content/media/images/routines/
+    - assets/content/media/images/shapes/
     - assets/content/media/images/stickers/
     - assets/content/media/images/talk/
     # END generated content assets

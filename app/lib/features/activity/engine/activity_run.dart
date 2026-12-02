@@ -111,8 +111,10 @@ class ActivityRun extends ChangeNotifier {
         ladder = HelpLadder(hintAfterWrong: config.hintAfterWrong, autoAdapt: config.autoAdapt) {
     startedAt = _clock();
     _rounds = switch (activity) {
+      // A random pick each run, so rounds vary as activities grow (content pack).
       MatchActivity(:final items) => [
-          for (final (i, item) in items.take(config.itemsPerActivity).indexed) _matchRound(item, _promptModeFor(i)),
+          for (final (i, item) in (List.of(items)..shuffle(_random)).take(config.itemsPerActivity).indexed)
+            _matchRound(item, _promptModeFor(i)),
         ],
       SequenceActivity(:final items) => _sequenceRounds(items.first),
       ChoiceBoardActivity() => throw ArgumentError('The choice board is not scored and has no run'),

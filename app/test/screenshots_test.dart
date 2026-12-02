@@ -64,10 +64,8 @@ void main() {
     await h.launch(tester);
     await tapKey(tester, 'place-animal_village');
     await tapKey(tester, 'activity-animal_find_01');
-    final items = (h.bundle.byId('animal_find_01')! as dynamic).items as List;
-    for (final item in items.take(4)) {
-      await tester.tap(find.byKey(ValueKey('option-${item.correct}')));
-      await settle(tester);
+    for (var i = 0; i < 4; i++) {
+      await tapCorrectOption(tester, h.bundle, 'animal_find_01');
     }
     await tapKey(tester, 'finish-home-button');
     await tapKey(tester, 'home-button');
@@ -85,10 +83,8 @@ void main() {
     await tapKey(tester, 'place-animal_village');
     await shot(tester, '27_animal_village');
     await tapKey(tester, 'activity-animal_find_01');
-    final items = (h.bundle.byId('animal_find_01')! as dynamic).items as List;
-    for (final item in items.take(3)) {
-      await tester.tap(find.byKey(ValueKey('option-${item.correct}')));
-      await settle(tester);
+    for (var i = 0; i < 3; i++) {
+      await tapCorrectOption(tester, h.bundle, 'animal_find_01');
     }
     await settle(tester);
     await shot(tester, '28_finish_new_sticker');
@@ -96,6 +92,27 @@ void main() {
     await tapKey(tester, 'home-button');
     await tapKey(tester, 'place-stickers');
     await shot(tester, '29_sticker_book');
+  }, skip: !_enabled);
+
+  testWidgets('content pack', (tester) async {
+    final h = await Harness.create(tester);
+    await h.addChild('Ami', prefs: const ChildPrefs(difficulty: Difficulty.advanced));
+    await h.launch(tester);
+    await shot(tester, '40_world');
+    await tapKey(tester, 'place-daily_life_town');
+    await shot(tester, '41_daily_life_town');
+    await tapKey(tester, 'activity-feelings_01');
+    await shot(tester, '42_feelings');
+    await tapKey(tester, 'home-button');
+    await tapKey(tester, 'home-button');
+    await tapKey(tester, 'place-number_garden');
+    await shot(tester, '43_number_garden');
+    await tapKey(tester, 'activity-counting_mangoes_01');
+    await shot(tester, '44_counting');
+    await tapKey(tester, 'home-button');
+    await tapKey(tester, 'home-button');
+    await tapKey(tester, 'place-talk');
+    await shot(tester, '45_talk_board');
   }, skip: !_enabled);
 
   testWidgets('break screen', (tester) async {

@@ -8,10 +8,82 @@
   "title": "Talk board",
   "icon": "images/talk/talk.png",
   "tiles": [
-    { "id": "water", "image": "images/talk/water.png", "label": "Water", "phrase": "I want water", "audio": "audio/en/i_want_water.wav" },
-    { "id": "food", "image": "images/talk/food.png", "label": "Food", "phrase": "I'm hungry", "audio": "audio/en/im_hungry.wav" },
-    { "id": "help", "image": "images/talk/help.png", "label": "Help", "phrase": "Help me please", "audio": "audio/en/help_me.wav" },
-    { "id": "toilet", "image": "images/talk/toilet.png", "label": "Toilet", "phrase": "I need the toilet", "audio": "audio/en/need_toilet.wav" },
-    { "id": "play", "image": "images/talk/play.png", "label": "Play", "phrase": "I want to play", "audio": "audio/en/want_play.wav" }
+    {
+      "id": "water",
+      "image": "images/talk/water.png",
+      "label": "Water",
+      "phrase": "I want water",
+      "audio": "audio/en/i_want_water.wav"
+    },
+    {
+      "id": "food",
+      "image": "images/talk/food.png",
+      "label": "Food",
+      "phrase": "I'm hungry",
+      "audio": "audio/en/im_hungry.wav"
+    },
+    {
+      "id": "help",
+      "image": "images/talk/help.png",
+      "label": "Help",
+      "phrase": "Help me please",
+      "audio": "audio/en/help_me.wav"
+    },
+    {
+      "id": "toilet",
+      "image": "images/talk/toilet.png",
+      "label": "Toilet",
+      "phrase": "I need the toilet",
+      "audio": "audio/en/need_toilet.wav"
+    },
+    {
+      "id": "play",
+      "image": "images/talk/play.png",
+      "label": "Play",
+      "phrase": "I want to play",
+      "audio": "audio/en/want_play.wav"
+    },
+    {
+      "id": "tired",
+      "image": "images/talk/tired.png",
+      "label": "Tired",
+      "phrase": "I'm tired",
+      "audio": "audio/en/i_m_tired.wav"
+    },
+    {
+      "id": "hurt",
+      "image": "images/talk/hurt.png",
+      "label": "Hurt",
+      "phrase": "It hurts",
+      "audio": "audio/en/it_hurts.wav"
+    },
+    {
+      "id": "hug",
+      "image": "images/talk/hug.png",
+      "label": "Hug",
+      "phrase": "I want a hug",
+      "audio": "audio/en/i_want_a_hug.wav"
+    },
+    {
+      "id": "outside",
+      "image": "images/talk/outside.png",
+      "label": "Outside",
+      "phrase": "I want to go outside",
+      "audio": "audio/en/i_want_to_go_outside.wav"
+    },
+    {
+      "id": "more",
+      "image": "images/talk/more.png",
+      "label": "More",
+      "phrase": "More please",
+      "audio": "audio/en/more_please.wav"
+    },
+    {
+      "id": "done",
+      "image": "images/talk/done.png",
+      "label": "All done",
+      "phrase": "All done",
+      "audio": "audio/en/all_done.wav"
+    }
   ]
 }

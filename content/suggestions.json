@@ -8,6 +8,50 @@
     {
       "id": "suggest_routine_teeth",
       "text": "At bedtime, talk through the steps of brushing teeth together: toothpaste, brush, spit, rinse."
+    },
+    {
+      "id": "suggest_farm_animals",
+      "text": "Name the animals you see around you today, like a goat, a chicken or a dog. Make their sounds together."
+    },
+    {
+      "id": "suggest_wild_animals",
+      "text": "Move like the animals together: stomp like a buffalo, stand on one leg like a flamingo."
+    },
+    {
+      "id": "suggest_feelings",
+      "text": "Name feelings out loud during the day: \"You look happy!\" Take turns making a happy face, then a sad face."
+    },
+    {
+      "id": "suggest_objects",
+      "text": "Ask your child to bring you a cup, then a spoon. Say each name together as they hand it over."
+    },
+    {
+      "id": "suggest_counting",
+      "text": "Count things together at mealtime or at the market: three mangoes, two cups. Touch each one as you count."
+    },
+    {
+      "id": "suggest_colours",
+      "text": "Go on a colour hunt at home: find something red, then something blue."
+    },
+    {
+      "id": "suggest_shapes",
+      "text": "Look for shapes around you: a round plate, a square window, a triangle roof."
+    },
+    {
+      "id": "suggest_routine_dressing",
+      "text": "Lay the clothes out in order tonight, and let your child dress in that order tomorrow."
+    },
+    {
+      "id": "suggest_routine_mealtime",
+      "text": "Before meals, say the steps together: wash hands, sit down, eat, clear the plate."
+    },
+    {
+      "id": "suggest_routine_bedtime",
+      "text": "Keep the same bedtime steps every night, and say each one as you do it."
+    },
+    {
+      "id": "suggest_routine_toilet",
+      "text": "Use the same words at every toilet visit, and praise each step, not just the end."
     }
   ]
 }

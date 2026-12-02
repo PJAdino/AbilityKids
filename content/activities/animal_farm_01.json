@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "id": "animal_farm_01",
+  "version": 1,
+  "type": "match",
+  "environment": "animal_village",
+  "skill_area": "communication",
+  "title": "Farm animals",
+  "icon": "images/animals/cow.png",
+  "instruction": {
+    "text": "Find the animal",
+    "audio": "audio/en/find_the_animal.wav"
+  },
+  "items": [
+    {
+      "id": "cow",
+      "prompt": {
+        "text": "Cow",
+        "image": "images/animals/cow.png",
+        "audio": "audio/en/cow.wav"
+      },
+      "correct": "cow",
+      "options": [
+        {
+          "id": "cow",
+          "image": "images/animals/cow.png",
+          "label": "Cow"
+        },
+        {
+          "id": "goat",
+          "image": "images/animals/goat.png",
+          "label": "Goat"
+        },
+        {
+          "id": "chicken",
+          "image": "images/animals/chicken.png",
+          "label": "Chicken"
+        },
+        {
+          "id": "sheep",
+          "image": "images/animals/sheep.png",
+          "label": "Sheep"
+        }
+      ],
+      "hint": {
+        "text": "Look at the cow",
+        "audio": "audio/en/look_at_the_cow.wav"
+      }
+    },
+    {
+      "id": "goat",
+      "prompt": {
+        "text": "Goat",
+        "image": "images/animals/goat.png",
+        "audio": "audio/en/goat.wav"
+      },
+      "correct": "goat",
+      "options": [
+        {
+          "id": "goat",
+          "image": "images/animals/goat.png",
+          "label": "Goat"
+        },
+        {
+          "id": "chicken",
+          "image": "images/animals/chicken.png",
+          "label": "Chicken"
+        },
+        {
+          "id": "sheep",
+          "image": "images/animals/sheep.png",
+          "label": "Sheep"
+        },
+        {
+          "id": "donkey",
+          "image": "images/animals/donkey.png",
+          "label": "Donkey"
+        }
+      ],
+      "hint": {
+        "text": "Look at the goat",
+        "audio": "audio/en/look_at_the_goat.wav"
+      }
+    },
+    {
+      "id": "chicken",
+      "prompt": {
+        "text": "Chicken",
+        "image": "images/animals/chicken.png",
+        "audio": "audio/en/chicken.wav"
+      },
+      "correct": "chicken",
+      "options": [
+        {
+          "id": "chicken",
+          "image": "images/animals/chicken.png",
+          "label": "Chicken"
+        },
+        {
+          "id": "sheep",
+          "image": "images/animals/sheep.png",
+          "label": "Sheep"
+        },
+        {
+          "id": "donkey",
+          "image": "images/animals/donkey.png",
+          "label": "Donkey"
+        },
+        {
+          "id": "camel",
+          "image": "images/animals/camel.png",
+          "label": "Camel"
+        }
+      ],
+      "hint": {
+        "text": "Look at the chicken",
+        "audio": "audio/en/look_at_the_chicken.wav"
+      }
+    },
+    {
+      "id": "sheep",
+      "prompt": {
+        "text": "Sheep",
+        "image": "images/animals/sheep.png",
+        "audio": "audio/en/sheep.wav"
+      },
+      "correct": "sheep",
+      "options": [
+        {
+          "id": "sheep",
+          "image": "images/animals/sheep.png",
+          "label": "Sheep"
+        },
+        {
+          "id": "donkey",
+          "image": "images/animals/donkey.png",
+          "label": "Donkey"
+        },
+        {
+          "id": "camel",
+          "image": "images/animals/camel.png",
+          "label": "Camel"
+        },
+        {
+          "id": "dog",
+          "image": "images/animals/dog.png",
+          "label": "Dog"
+        }
+      ],
+      "hint": {
+        "text": "Look at the sheep",
+        "audio": "audio/en/look_at_the_sheep.wav"
+      }
+    },
+    {
+      "id": "donkey",
+      "prompt": {
+        "text": "Donkey",
+        "image": "images/animals/donkey.png",
+        "audio": "audio/en/donkey.wav"
+      },
+      "correct": "donkey",
+      "options": [
+        {
+          "id": "donkey",
+          "image": "images/animals/donkey.png",
+          "label": "Donkey"
+        },
+        {
+          "id": "camel",
+          "image": "images/animals/camel.png",
+          "label": "Camel"
+        },
+        {
+          "id": "dog",
+          "image": "images/animals/dog.png",
+          "label": "Dog"
+        },
+        {
+          "id": "cat",
+          "image": "images/animals/cat.png",
+          "label": "Cat"
+        }
+      ],
+      "hint": {
+        "text": "Look at the donkey",
+        "audio": "audio/en/look_at_the_donkey.wav"
+      }
+    },
+    {
+      "id": "camel",
+      "prompt": {
+        "text": "Camel",
+        "image": "images/animals/camel.png",
+        "audio": "audio/en/camel.wav"
+      },
+      "correct": "camel",
+      "options": [
+        {
+          "id": "camel",
+          "image": "images/animals/camel.png",
+          "label": "Camel"
+        },
+        {
+          "id": "dog",
+          "image": "images/animals/dog.png",
+          "label": "Dog"
+        },
+        {
+          "id": "cat",
+          "image": "images/animals/cat.png",
+          "label": "Cat"
+        },
+        {
+          "id": "cow",
+          "image": "images/animals/cow.png",
+          "label": "Cow"
+        }
+      ],
+      "hint": {
+        "text": "Look at the camel",
+        "audio": "audio/en/look_at_the_camel.wav"
+      }
+    },
+    {
+      "id": "dog",
+      "prompt": {
+        "text": "Dog",
+        "image": "images/animals/dog.png",
+        "audio": "audio/en/dog.wav"
+      },
+      "correct": "dog",
+      "options": [
+        {
+          "id": "dog",
+          "image": "images/animals/dog.png",
+          "label": "Dog"
+        },
+        {
+          "id": "cat",
+          "image": "images/animals/cat.png",
+          "label": "Cat"
+        },
+        {
+          "id": "cow",
+          "image": "images/animals/cow.png",
+          "label": "Cow"
+        },
+        {
+          "id": "goat",
+          "image": "images/animals/goat.png",
+          "label": "Goat"
+        }
+      ],
+      "hint": {
+        "text": "Look at the dog",
+        "audio": "audio/en/look_at_the_dog.wav"
+      }
+    },
+    {
+      "id": "cat",
+      "prompt": {
+        "text": "Cat",
+        "image": "images/animals/cat.png",
+        "audio": "audio/en/cat.wav"
+      },
+      "correct": "cat",
+      "options": [
+        {
+          "id": "cat",
+          "image": "images/animals/cat.png",
+          "label": "Cat"
+        },
+        {
+          "id": "cow",
+          "image": "images/animals/cow.png",
+          "label": "Cow"
+        },
+        {
+          "id": "goat",
+          "image": "images/animals/goat.png",
+          "label": "Goat"
+        },
+        {
+          "id": "chicken",
+          "image": "images/animals/chicken.png",
+          "label": "Chicken"
+        }
+      ],
+      "hint": {
+        "text": "Look at the cat",
+        "audio": "audio/en/look_at_the_cat.wav"
+      }
+    }
+  ],
+  "sticker_id": "sticker_cow",
+  "suggestion_id": "suggest_farm_animals"
+}

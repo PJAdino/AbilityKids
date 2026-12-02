@@ -5,6 +5,7 @@ import 'package:abilitykids/data/api/auth_api.dart';
 import 'package:abilitykids/data/auth/session.dart';
 import 'package:abilitykids/data/children_repository.dart';
 import 'package:abilitykids/data/content/content_repository.dart';
+import 'package:abilitykids/data/content/models.dart';
 import 'package:abilitykids/data/db/database.dart';
 import 'package:abilitykids/data/sync/sync_api.dart';
 import 'package:abilitykids/data/sync/sync_service.dart';
@@ -95,6 +96,9 @@ class FakeSyncServer implements SyncApi {
   final attempts = <String, Map<String, dynamic>>{};
   bool accountDeleted = false;
 
+  /// Activities this server knows (null = all). Others are rejected as unknown.
+  Set<String>? knownActivities;
+
   // Same rule as the server: ties go to the incoming write.
   static bool _newer(Map<String, dynamic> incoming, Map<String, dynamic>? existing) =>
       existing == null ||
@@ -128,7 +132,12 @@ class FakeSyncServer implements SyncApi {
       sessions.putIfAbsent(s['id'] as String, () => {...s, '_seq': ++seq});
       accepted['sessions']!.add(s['id'] as String);
     }
+    final rejected = <Map<String, dynamic>>[];
     for (final a in list('attempts')) {
+      if (knownActivities != null && !knownActivities!.contains(a['activity_id'])) {
+        rejected.add({'entity': 'attempt', 'id': a['id'], 'reason': 'unknown_activity'});
+        continue;
+      }
       attempts.putIfAbsent(a['id'] as String, () => {...a, '_seq': ++seq});
       accepted['attempts']!.add(a['id'] as String);
     }
@@ -140,7 +149,7 @@ class FakeSyncServer implements SyncApi {
     return {
       'cursor': seq,
       'accepted': accepted,
-      'rejected': <Map<String, dynamic>>[],
+      'rejected': rejected,
       'pull': {
         'children': since(children, 'id', 'children'),
         'preferences': since(prefs, 'child_id', 'preferences'),
@@ -292,4 +301,19 @@ extension GateKeys on WidgetTester {
       await pump();
     }
   }
+}
+
+/// Taps the right answer in a match activity by reading the prompt card,
+/// the way a child would (items are picked at random each run).
+Future<void> tapCorrectOption(WidgetTester tester, ContentBundle bundle, String activityId, {int settleMs = 1600}) async {
+  final activity = bundle.byId(activityId)! as MatchActivity;
+  final prompt = find.byWidgetPredicate((w) => w.key is ValueKey && '${(w.key as ValueKey).value}'.startsWith('prompt-card-'));
+  for (final item in activity.items) {
+    if (find.descendant(of: prompt, matching: find.text(item.prompt.text)).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(ValueKey('option-${item.correct}')));
+      await settle(tester, settleMs);
+      return;
+    }
+  }
+  fail('No known prompt on screen for $activityId');
 }

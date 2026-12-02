@@ -12,12 +12,15 @@ const _signedOutPaths = ['/welcome', '/consent', '/register', '/verify', '/login
 
 /// Signed out → account screens only. Signed in → child mode by default
 /// (it's what a child opens the app into); the grown-ups area sits behind the gate.
+/// Test mode (no account) → everything, including the account screens so the
+/// tester can sign up or log in later and keep what they made.
 GoRouter buildRouter(Session session) => GoRouter(
       refreshListenable: session,
       initialLocation: '/',
       redirect: (context, state) {
         final path = state.matchedLocation;
         final onAuth = _signedOutPaths.any(path.startsWith);
+        if (session.testMode) return null;
         if (!session.signedIn) return onAuth ? null : '/welcome';
         // Just signed in: set up children first.
         if (onAuth) return '/parent';

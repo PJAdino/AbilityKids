@@ -210,6 +210,40 @@ void main() {
     });
   });
 
+  test('every activity plays to the end at every difficulty, within server limits', () {
+    for (final activity in bundle.activities.where((a) => a is! ChoiceBoardActivity)) {
+      // The server's bound for items_total (backend seed: _item_count).
+      final serverMax = switch (activity) {
+        SequenceActivity(:final items) => items.map((i) => i.steps.length).reduce((a, b) => a > b ? a : b),
+        MatchActivity(:final items) => items.length,
+        ChoiceBoardActivity() => 0,
+      };
+      for (final d in Difficulty.values) {
+        final run = ActivityRun(activity, cfg(ChildPrefs(difficulty: d)), random: Random(7))..startPlaying();
+        var guard = 0;
+        while (!run.finished && guard++ < 50) {
+          expect(run.tap(run.round.correctId), isA<Correct>(), reason: '${activity.id} $d');
+          run.advance();
+        }
+        final r = run.result;
+        expect(r.outcome, 'completed', reason: '${activity.id} $d');
+        expect(r.itemsTotal, inInclusiveRange(1, serverMax), reason: '${activity.id} $d');
+        if (activity is MatchActivity) {
+          for (final round in run.rounds) {
+            expect(round.options.length, run.config.choicesShown, reason: '${activity.id} needs enough options');
+          }
+        }
+      }
+    }
+  });
+
+  test('match rounds are picked at random, so runs vary', () {
+    final firsts = {
+      for (var seed = 0; seed < 12; seed++) ActivityRun(match, cfg(), random: Random(seed)).rounds.first.correctId,
+    };
+    expect(firsts.length, greaterThan(1));
+  });
+
   test('choice board has no run (not scored, design D4)', () {
     expect(() => ActivityRun(bundle.byId('talk_board_basic')!, cfg()), throwsArgumentError);
   });

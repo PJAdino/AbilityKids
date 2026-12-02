@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "id": "feelings_01",
+  "version": 1,
+  "type": "match",
+  "environment": "daily_life_town",
+  "skill_area": "communication",
+  "title": "How do they feel?",
+  "icon": "images/feelings/happy.png",
+  "instruction": {
+    "text": "Find the feeling",
+    "audio": "audio/en/find_the_feeling.wav"
+  },
+  "items": [
+    {
+      "id": "happy",
+      "prompt": {
+        "text": "Happy",
+        "image": "images/feelings/happy.png",
+        "audio": "audio/en/happy.wav"
+      },
+      "correct": "happy",
+      "options": [
+        {
+          "id": "happy",
+          "image": "images/feelings/happy.png",
+          "label": "Happy"
+        },
+        {
+          "id": "sad",
+          "image": "images/feelings/sad.png",
+          "label": "Sad"
+        },
+        {
+          "id": "angry",
+          "image": "images/feelings/angry.png",
+          "label": "Angry"
+        },
+        {
+          "id": "scared",
+          "image": "images/feelings/scared.png",
+          "label": "Scared"
+        }
+      ],
+      "hint": {
+        "text": "Look at the happy face",
+        "audio": "audio/en/look_at_the_happy_face.wav"
+      }
+    },
+    {
+      "id": "sad",
+      "prompt": {
+        "text": "Sad",
+        "image": "images/feelings/sad.png",
+        "audio": "audio/en/sad.wav"
+      },
+      "correct": "sad",
+      "options": [
+        {
+          "id": "sad",
+          "image": "images/feelings/sad.png",
+          "label": "Sad"
+        },
+        {
+          "id": "angry",
+          "image": "images/feelings/angry.png",
+          "label": "Angry"
+        },
+        {
+          "id": "scared",
+          "image": "images/feelings/scared.png",
+          "label": "Scared"
+        },
+        {
+          "id": "tired",
+          "image": "images/feelings/tired.png",
+          "label": "Tired"
+        }
+      ],
+      "hint": {
+        "text": "Look at the sad face",
+        "audio": "audio/en/look_at_the_sad_face.wav"
+      }
+    },
+    {
+      "id": "angry",
+      "prompt": {
+        "text": "Angry",
+        "image": "images/feelings/angry.png",
+        "audio": "audio/en/angry.wav"
+      },
+      "correct": "angry",
+      "options": [
+        {
+          "id": "angry",
+          "image": "images/feelings/angry.png",
+          "label": "Angry"
+        },
+        {
+          "id": "scared",
+          "image": "images/feelings/scared.png",
+          "label": "Scared"
+        },
+        {
+          "id": "tired",
+          "image": "images/feelings/tired.png",
+          "label": "Tired"
+        },
+        {
+          "id": "happy",
+          "image": "images/feelings/happy.png",
+          "label": "Happy"
+        }
+      ],
+      "hint": {
+        "text": "Look at the angry face",
+        "audio": "audio/en/look_at_the_angry_face.wav"
+      }
+    },
+    {
+      "id": "scared",
+      "prompt": {
+        "text": "Scared",
+        "image": "images/feelings/scared.png",
+        "audio": "audio/en/scared.wav"
+      },
+      "correct": "scared",
+      "options": [
+        {
+          "id": "scared",
+          "image": "images/feelings/scared.png",
+          "label": "Scared"
+        },
+        {
+          "id": "tired",
+          "image": "images/feelings/tired.png",
+          "label": "Tired"
+        },
+        {
+          "id": "happy",
+          "image": "images/feelings/happy.png",
+          "label": "Happy"
+        },
+        {
+          "id": "sad",
+          "image": "images/feelings/sad.png",
+          "label": "Sad"
+        }
+      ],
+      "hint": {
+        "text": "Look at the scared face",
+        "audio": "audio/en/look_at_the_scared_face.wav"
+      }
+    },
+    {
+      "id": "tired",
+      "prompt": {
+        "text": "Tired",
+        "image": "images/feelings/tired.png",
+        "audio": "audio/en/tired.wav"
+      },
+      "correct": "tired",
+      "options": [
+        {
+          "id": "tired",
+          "image": "images/feelings/tired.png",
+          "label": "Tired"
+        },
+        {
+          "id": "happy",
+          "image": "images/feelings/happy.png",
+          "label": "Happy"
+        },
+        {
+          "id": "sad",
+          "image": "images/feelings/sad.png",
+          "label": "Sad"
+        },
+        {
+          "id": "angry",
+          "image": "images/feelings/angry.png",
+          "label": "Angry"
+        }
+      ],
+      "hint": {
+        "text": "Look at the tired face",
+        "audio": "audio/en/look_at_the_tired_face.wav"
+      }
+    }
+  ],
+  "sticker_id": "sticker_loved",
+  "suggestion_id": "suggest_feelings"
+}

@@ -23,9 +23,9 @@ class Phone {
   final SyncService sync;
   final ChildrenRepository children;
 
-  static Future<Phone> create(FakeSyncServer server, FakeAuthApi api) async {
+  static Future<Phone> create(FakeSyncServer server, FakeAuthApi api, {MemoryTokenStore? store}) async {
     final db = memoryDb();
-    final store = MemoryTokenStore()..values.addAll({'parent_id': 'p1', 'parent_email': 'p@x.com', 'access_token': 'a', 'refresh_token': 'r'});
+    store ??= MemoryTokenStore()..values.addAll({'parent_id': 'p1', 'parent_email': 'p@x.com', 'access_token': 'a', 'refresh_token': 'r'});
     final session = Session(api, store);
     await session.load();
     return Phone._(db, session, SyncService(db, server, session), ChildrenRepository(db));
@@ -94,6 +94,50 @@ void main() {
     expect(Rewards.from(rows, bundle).stickers, {'sticker_elephant'}, reason: 'rewards derive the same on B');
   });
 
+  test('test mode: nothing leaves the phone; after logging in, all of it is backed up', () async {
+    final store = MemoryTokenStore();
+    final t = await Phone.create(server, api, store: store);
+    addTearDown(t.db.close);
+    expect(t.session.canPlay, isFalse);
+    await t.session.startTestMode();
+    expect((t.session.testMode, t.session.signedIn, t.session.canPlay), (true, false, true));
+
+    final id = await t.children.create(nickname: 'Ami', ageRange: '2-3', avatarId: 'zebra');
+    await t.children.savePrefs(id, const ChildPrefs(difficulty: Difficulty.advanced));
+    await play(t, id);
+    expect(await t.sync.syncNow(), isFalse);
+    expect(server.calls, 0, reason: 'test mode never talks to the server');
+
+    // Still in test mode after the app restarts.
+    final reopened = Session(api, store);
+    await reopened.load();
+    expect(reopened.testMode, isTrue);
+
+    await t.session.login('p@x.com', 'correct-horse');
+    expect((t.session.testMode, t.session.signedIn), (false, true));
+    expect(store.values.containsKey('test_mode'), isFalse);
+    expect(await t.sync.syncNow(), isTrue);
+    expect(await t.dirtyCount(), 0);
+    expect(server.children.keys, [id]);
+    expect(server.prefs[id]!['difficulty'], 'advanced');
+    expect(server.attempts, hasLength(1));
+
+    // Another phone on the same account gets the test-mode play.
+    expect(await b.sync.syncNow(), isTrue);
+    expect((await b.children.children()).single.nickname, 'Ami');
+    expect(await b.attempts(), hasLength(1));
+  });
+
+  test('logging out or deleting the account also ends test mode', () async {
+    final store = MemoryTokenStore();
+    final session = Session(api, store);
+    await session.load();
+    await session.startTestMode();
+    await session.clearLocal();
+    expect((session.testMode, session.canPlay), (false, false));
+    expect(store.values.containsKey('test_mode'), isFalse);
+  });
+
   test('syncing again sends nothing new and creates no duplicates', () async {
     final id = await a.children.create(nickname: 'Ami', ageRange: '3-4', avatarId: 'lion');
     await play(a, id);
@@ -139,6 +183,20 @@ void main() {
     expect(await a.sync.syncNow(), isFalse);
     expect(a.sync.problem, SyncProblem.needsLogin);
     expect(a.session.needsLogin, isTrue);
+  });
+
+  test('play of an activity the server does not know yet is kept and sent later', () async {
+    final id = await a.children.create(nickname: 'Ami', ageRange: '3-4', avatarId: 'lion');
+    await play(a, id);
+    server.knownActivities = {'routine_wash_hands'}; // an older server
+    expect(await a.sync.syncNow(), isTrue);
+    expect(server.attempts, isEmpty);
+    expect((await a.attempts()).single.dirty, isTrue, reason: 'kept for later');
+
+    server.knownActivities = null; // server updated
+    await a.sync.syncNow();
+    expect(server.attempts, hasLength(1));
+    expect((await a.attempts()).single.dirty, isFalse);
   });
 
   group('dashboard numbers (design §7)', () {
