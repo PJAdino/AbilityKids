@@ -130,3 +130,6 @@
 .tour-video{overflow:hidden;border-radius:30px;background:#fff8ec;box-shadow:0 24px 50px rgba(59,42,30,.18),0 8px 0 #e8d9bf}
 .tour-video video{display:block;width:100%;aspect-ratio:9/16;background:#fff8ec;object-fit:cover}
 @media(max-width:760px){.tour{grid-template-columns:1fr;gap:36px}.tour-video{max-width:320px;margin:0 auto;width:100%}.tour-copy p:not(.eyebrow),.tour-list li{font-size:16px}}
+.form-status{display:block;max-width:none;margin:14px 0 0;font-size:15px;line-height:1.6;color:#6f5b4c}
+.form-status a{color:#22704f;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.form-status strong{color:#3b2a1e}
