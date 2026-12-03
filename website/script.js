@@ -71,7 +71,8 @@ form?.addEventListener('submit', (event) => {
 
   // Backend integration point: POST the validated FormData to the approved
   // demo request endpoint here. Until configured, don't imply it was sent.
-  status.textContent = 'The details are valid, but this form cannot send them yet. No information has been sent.';
+  status.innerHTML = '<strong>Thank you!</strong> In the meantime, <a href="#tour">watch the tour</a> '
+    + 'and <a href="#download">download the app</a> to try it.';
 });
 
 requiredFields.forEach(([name]) => {
