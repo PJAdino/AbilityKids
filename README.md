@@ -8,6 +8,8 @@
 
 An offline Android app of short, picture-based games — matching, daily routines and a talk board — that adapt to each child's needs, with a simple progress view for parents.
 
+**[⬇ Download for Android](https://github.com/PJAdino/AbilityKids/releases/latest/download/AbilityKids.apk)** · **[Website](https://abilitykids.github.io/)** · No account needed: tap *Try without an account*
+
 ![Flutter](https://img.shields.io/badge/app-Flutter-02569B) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![PostgreSQL](https://img.shields.io/badge/db-PostgreSQL-336791) ![Offline-first](https://img.shields.io/badge/offline-first-2E9E6A) ![Status](https://img.shields.io/badge/status-test%20build-FFC94D)
 
 <img src="docs/images/welcome.png" width="200" alt="Welcome screen">&nbsp;

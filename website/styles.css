@@ -122,3 +122,11 @@
 .test-mode-card h3{margin:10px 0 6px;font-size:20px;color:#3b2a1e}
 .test-mode-card p{margin:0;font-size:16px;line-height:1.6;color:#6f5b4c}
 .test-mode-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:#e6f5dd;color:#22704f;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.tour{display:grid;grid-template-columns:1fr minmax(260px,360px);gap:64px;align-items:center;max-width:1000px;margin:0 auto}
+.tour-copy p:not(.eyebrow){max-width:460px;margin:18px 0 0;color:var(--muted);font-size:17px;line-height:1.7}
+.tour-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.tour-list li{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;color:var(--ink)}
+.tour-list span{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 3px 0 rgba(59,42,30,.15)}
+.tour-video{overflow:hidden;border-radius:30px;background:#fff8ec;box-shadow:0 24px 50px rgba(59,42,30,.18),0 8px 0 #e8d9bf}
+.tour-video video{display:block;width:100%;aspect-ratio:9/16;background:#fff8ec;object-fit:cover}
+@media(max-width:760px){.tour{grid-template-columns:1fr;gap:36px}.tour-video{max-width:320px;margin:0 auto;width:100%}.tour-copy p:not(.eyebrow),.tour-list li{font-size:16px}}

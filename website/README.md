@@ -17,7 +17,7 @@ There is no package install or compile step. The visual scene, navigation, respo
 
 ## Build and deploy
 
-The site is already in deployable static form. Upload the contents of `website/` to a static host such as GitHub Pages, Cloudflare Pages, or an object store configured for website hosting. Set the published directory to `website`. On GitHub Pages this is done by `.github/workflows/pages.yml`, because Pages can only publish the repo root or `/docs` on its own. Use HTTPS and add the final production domain to the host configuration.
+The live site is **https://abilitykids.github.io**. The app and its releases stay in `PJAdino/AbilityKids`; only the website is published from the `abilitykids` organization. On every change to `website/` on `main`, `.github/workflows/pages.yml` copies this folder into the `abilitykids/abilitykids.github.io` repo, and GitHub Pages serves that repo's `main` branch. The workflow pushes with a fine-grained access token, limited to that one repo, stored as the `WEBSITE_DEPLOY_TOKEN` secret; the one-time setup is written at the top of the workflow file. You can also run it by hand from the Actions tab (**Website → Run workflow**).
 
 The public domain is not configured yet, so a canonical URL, `sitemap.xml`, and domain-specific robots rules should be added when the deployment address is known.
 
@@ -52,7 +52,7 @@ The form validates required fields in the browser and clearly reports that sendi
 
 ## Video
 
-The video area is an intentional placeholder and does not load stock footage or a made-up URL. When a demo is available, replace the placeholder in `index.html` with an accessible `<video controls poster="...">` element for MP4, or a privacy-enhanced YouTube/Vimeo embed. Include captions and a descriptive title.
+The tour in the video section is `assets/abilitykids-demo.mp4` (720×1280, about 6 MB) with `assets/demo-poster.jpg` as its still. It is a phone screen recording, cut and captioned, with a short website intro and an end card. The captions are part of the picture, so it works muted. To replace it, keep it portrait, under about 25 MB, and encoded as H.264/AAC MP4 with `-movflags +faststart` so it starts playing before it has fully downloaded.
 
 ## Accessibility and motion
 

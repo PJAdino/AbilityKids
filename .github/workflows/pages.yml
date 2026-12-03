@@ -1,7 +1,18 @@
 name: Website
 
-# Publishes website/ to GitHub Pages whenever it changes on main.
-# One-time setup: Settings → Pages → Source: "GitHub Actions".
+# Copies website/ into the organization's site repo, abilitykids/abilitykids.github.io,
+# which GitHub Pages serves at https://abilitykids.github.io.
+#
+# One-time setup:
+# 1. Create the public repo abilitykids/abilitykids.github.io (empty).
+# 2. Create a fine-grained personal access token (github.com/settings/personal-access-tokens/new):
+#    Resource owner: abilitykids · Repository access: Only select repositories →
+#    abilitykids.github.io · Repository permissions: Contents → Read and write.
+# 3. In this repo: Settings → Secrets and variables → Actions → New repository secret,
+#    name WEBSITE_DEPLOY_TOKEN, paste the token.
+# 4. After the first run, in abilitykids/abilitykids.github.io: Settings → Pages →
+#    Source: Deploy from a branch, branch main, folder / (root).
+# The token expires: make a new one and update the secret when it does.
 
 on:
   push:
@@ -11,24 +22,40 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: website
   cancel-in-progress: true
 
+env:
+  SITE_REPO: abilitykids/abilitykids.github.io
+
 jobs:
-  deploy:
+  publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: website
-      - id: deployment
-        uses: actions/deploy-pages@v4
+
+      - name: Copy website/ into the site repo
+        env:
+          TOKEN: ${{ secrets.WEBSITE_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Add the WEBSITE_DEPLOY_TOKEN secret first (see the top of this file)."
+            exit 1
+          fi
+          git clone "https://x-access-token:${TOKEN}@github.com/${SITE_REPO}.git" site
+          cd site
+          git checkout -B main
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r ../website/. .
+          touch .nojekyll
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Website unchanged."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Publish website from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          git push origin main
